@@ -41,6 +41,15 @@ const lojas = [
   { marca: "Paneô Brasil", img: "/criativo-paneo.jpg", retorno: "29,89x", compras: "21 compras", texto: "Loja online com meta de R$ 100 mil e recompra trabalhando junto." },
 ];
 
+const lojasCriadas = [
+  { marca: "Paneô Brasil", img: "/loja-paneo.jpg", segmento: "Moda feminina", url: "https://paneobrasil.com.br" },
+  { marca: "Shop Cast", img: "/loja-cast.jpg", segmento: "Moda feminina", url: "https://shopcastoficial.com.br" },
+  { marca: "Doce Caju", img: "/loja-docecaju.jpg", segmento: "E-commerce de moda", url: "https://docecajubrasil.com.br" },
+  { marca: "FAV", img: "/loja-fav.jpg", segmento: "Moda infantil", url: "https://clubfav.com.br" },
+  { marca: "Be Only", img: "/loja-beonly.jpg", segmento: "Moda fitness", url: "https://beonlyfitness.com.br" },
+  { marca: "Daducha", img: "/loja-daducha.jpg", segmento: "E-commerce de moda", url: "https://daducha.com.br" },
+];
+
 const dores = [
   "Vende só pelo direct e perde pedido fora do horário",
   "Tem loja online, mas ninguém compra por ela",
@@ -62,7 +71,7 @@ const servicos = [
   { icone: "↗", titulo: "Análise de CRO da loja", texto: "Olhamos onde a cliente trava na página e o que ajustar para a visita virar compra.", diferencial: true },
   { icone: "▦", titulo: "Catálogo e páginas de produto", texto: "Grade, medidas, fotos e descrições organizadas para a cliente decidir sem chamar no direct." },
   { icone: "✦", titulo: "Tráfego e criativos", texto: "Anúncios com direcionamento, edição e criação a partir do material da sua marca." },
-  { icone: "◉", titulo: "Grupo VIP e CRM Dobrei", texto: "Conteúdo para grupo VIP gerado pelo nosso sistema e recompra organizada no Dobrei." },
+  { icone: "◉", titulo: "Grupo VIP no WhatsApp", texto: "Conteúdo para grupo VIP gerado pelo nosso sistema, para lançamento, oferta e recompra." },
 ];
 
 const passos = [
@@ -198,6 +207,52 @@ export default function EcommercePage() {
               <p className="mt-2 text-sm leading-relaxed text-zinc-600">{s.texto}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section id="lojas-criadas" className="mx-auto max-w-6xl px-5 pb-16">
+        <p className="w-fit rounded-full bg-[#dff5a8] px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest">Lojas reais</p>
+        <h2 className="mt-6 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">Lojas que a Dua criou</h2>
+        <p className="mt-5 max-w-2xl leading-relaxed text-zinc-600">Todas na Nuvemshop, criadas pela Dua para marcas de moda venderem com loja própria. Clique e veja cada loja no ar.</p>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {lojasCriadas.map((loja) => (
+            <a key={loja.marca} href={loja.url} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-[1.75rem] bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-xl">
+              <div className="relative aspect-[4/3] overflow-hidden bg-zinc-100">
+                <img src={loja.img} alt={`Loja ${loja.marca} criada pela Dua na Nuvemshop`} loading="lazy" className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
+                <span className="absolute left-4 top-4 rounded-full bg-black px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white">Nuvemshop</span>
+              </div>
+              <div className="flex items-center justify-between gap-4 p-5">
+                <div>
+                  <h3 className="text-lg font-extrabold">{loja.marca}</h3>
+                  <p className="mt-1 text-sm text-zinc-600">{loja.segmento}</p>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#dff5a8] px-3 py-1.5 text-xs font-extrabold">Ver loja</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pb-16">
+        <div className="overflow-hidden rounded-[2rem] bg-black p-8 text-white sm:p-10">
+          <p className="w-fit rounded-full bg-[#c8f169] px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-black">CRM e recompra</p>
+          <h2 className="mt-6 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">Cashing trabalhando pela recompra da loja</h2>
+          <p className="mt-5 max-w-3xl leading-relaxed text-zinc-300">Somos parceiros da Mizui e implantamos o Cashing como CRM da loja. Ele já está ativo na Paneô Brasil e na Shop Cast, com automações de WhatsApp para a cliente voltar e comprar de novo.</p>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <article className="rounded-[1.5rem] bg-white/10 p-6 ring-1 ring-white/10">
+              <h3 className="font-extrabold">Carrinho abandonado</h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-300">Mensagem automática no WhatsApp para recuperar quem escolheu a peça e não finalizou.</p>
+            </article>
+            <article className="rounded-[1.5rem] bg-white/10 p-6 ring-1 ring-white/10">
+              <h3 className="font-extrabold">Reposição de peça</h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-300">Aviso para quem esperava a peça voltar, sem depender de atendimento manual.</p>
+            </article>
+            <article className="rounded-[1.5rem] bg-white/10 p-6 ring-1 ring-white/10">
+              <h3 className="font-extrabold">Cashback</h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-300">Benefício para a cliente voltar, comprar de novo e aumentar a recompra da base.</p>
+            </article>
+          </div>
+          <p className="mt-6 text-sm leading-relaxed text-zinc-400">E para quem quer o CRM próprio da Dua, o Dobrei segue como outra frente, feito para lojistas de moda venderem pelo WhatsApp.</p>
         </div>
       </section>
 
