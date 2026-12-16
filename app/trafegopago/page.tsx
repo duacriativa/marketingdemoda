@@ -29,9 +29,9 @@ const logos = [
 ];
 
 const anuncios = [
-  { img: "/criativo-feja-1.jpg", retorno: "21,88x", texto: "Anúncio de vídeo da Fêja que seguiu recebendo investimento." },
-  { img: "/criativo-feja-2.jpg", retorno: "18,98x", texto: "Anúncio da Fêja com retorno acompanhado no painel." },
-  { img: "/criativo-feja-3.jpg", retorno: "15,76x", texto: "Anúncio da Fêja que continuou gerando compras." },
+  { marca: "Fêja", img: "/criativo-feja-1.jpg", retorno: "21,88x", compras: "15 compras", texto: "Anúncio real que seguiu recebendo investimento." },
+  { marca: "Shop Cast", img: "/criativo-cast.jpg", retorno: "20,06x", compras: "18 compras", texto: "Anúncio real com retorno acompanhado no painel." },
+  { marca: "Paneô Brasil", img: "/criativo-paneo.jpg", retorno: "29,89x", compras: "21 compras", texto: "Anúncio real que continuou gerando compras." },
 ];
 
 const dores = [
@@ -107,16 +107,17 @@ export default function TrafegoPagoPage() {
             <article key={a.img} className="overflow-hidden rounded-[1.75rem] bg-white shadow-sm ring-1 ring-black/5">
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={a.img} alt="Anúncio real da Fêja" className="aspect-[4/5] w-full object-cover" />
+                <img src={a.img} alt={`Anúncio real da ${a.marca}`} className="aspect-[4/5] w-full object-cover" />
+                <span className="absolute left-3 top-3 rounded-full bg-emerald-600 px-3 py-1 text-xs font-extrabold text-white">Escalar</span>
                 <span className="absolute bottom-3 right-3 rounded-2xl bg-black px-3.5 py-2 text-right text-white">
                   <span className="block text-[10px] font-bold uppercase tracking-widest text-[#c8f169]">Retorno</span>
                   <span className="block text-xl font-extrabold leading-none">{a.retorno}</span>
                 </span>
               </div>
               <div className="p-5">
-                <p className="text-xs font-extrabold uppercase tracking-widest text-zinc-500">Fêja · anúncio real</p>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-zinc-500">{a.marca} · anúncio real</p>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-700">{a.texto}</p>
-                <p className="mt-3 text-xs text-zinc-500">Leitura de 09 a 15 de dezembro de 2026.</p>
+                <p className="mt-3 text-xs font-bold text-zinc-700">{a.compras} · 09 a 15 de dezembro de 2026.</p>
               </div>
             </article>
           ))}
