@@ -127,8 +127,8 @@ export default function LeadFormInterativo({
 }: Props) {
   const searchParams = useSearchParams();
   const [passo, setPasso] = useState(0);
+  const [interesses, setInteresses] = useState<string[]>([]);
   const [form, setForm] = useState({
-    interesse: "",
     modelo: "",
     faturamento: "",
     cidade: "",
@@ -146,13 +146,32 @@ export default function LeadFormInterativo({
   const totalPassos = 7;
   const progresso = Math.round(((passo + 1) / totalPassos) * 100);
 
-  function escolher(campo: "interesse" | "modelo" | "faturamento" | "cidade" | "urgencia", valor: string) {
+  const interesseTexto = interesses.join(", ");
+
+  function alternarInteresse(valor: string) {
+    setError("");
+    setInteresses((prev) => {
+      if (valor === "Ainda não sei, quero orientação") {
+        return prev.includes(valor) ? [] : [valor];
+      }
+      const semOrientacao = prev.filter((i) => i !== "Ainda não sei, quero orientação");
+      return semOrientacao.includes(valor)
+        ? semOrientacao.filter((i) => i !== valor)
+        : [...semOrientacao, valor];
+    });
+  }
+
+  function escolher(campo: "modelo" | "faturamento" | "cidade" | "urgencia", valor: string) {
     setForm((prev) => ({ ...prev, [campo]: valor }));
     setError("");
     setTimeout(() => setPasso((p) => Math.min(p + 1, totalPassos - 1)), 180);
   }
 
   function validarPasso(): boolean {
+    if (passo === 0 && interesses.length === 0) {
+      setError("Escolhe pelo menos uma frente para continuar.");
+      return false;
+    }
     if (passo === 5 && form.name.trim().length < 2) {
       setError("Conta pra gente o seu nome para continuar.");
       return false;
@@ -197,10 +216,10 @@ export default function LeadFormInterativo({
     // Origem e interesse vao embutidos nessa mesma URL e na
     // mensagem do WhatsApp, sem campo novo e sem quebrar schema.
     const rota = calcularRota(form.faturamento, form.cidade, form.urgencia);
-    const observacoes = `Origem: ${origem} (${window.location.pathname}) | Interesse: ${form.interesse} | Faturamento: ${form.faturamento} | Cidade: ${form.cidade} | Urgência: ${form.urgencia} | Rota sugerida: ${rota.label}`;
+    const observacoes = `Origem: ${origem} (${window.location.pathname}) | Interesse: ${interesseTexto} | Faturamento: ${form.faturamento} | Cidade: ${form.cidade} | Urgência: ${form.urgencia} | Rota sugerida: ${rota.label}`;
     const sourceUrl = new URL(window.location.href);
     sourceUrl.searchParams.set("origem", origemSlug);
-    sourceUrl.searchParams.set("interesse", form.interesse);
+    sourceUrl.searchParams.set("interesse", interesseTexto);
     sourceUrl.searchParams.set("cidade", form.cidade);
     sourceUrl.searchParams.set("urgencia", form.urgencia);
     sourceUrl.searchParams.set("rota", rota.slug);
@@ -221,7 +240,8 @@ export default function LeadFormInterativo({
           marca: form.marca,
           origem,
           origemSlug,
-          interesse: form.interesse,
+          interesse: interesseTexto,
+          interesses,
           cidade: form.cidade,
           urgencia: form.urgencia,
           roteamento: rota.label,
@@ -242,7 +262,7 @@ export default function LeadFormInterativo({
         .map(([k, v]) => `${k}: ${v}`)
         .join(" | ");
       const msg = encodeURIComponent(
-        `Olá! Me chamo ${form.name} e acabei de preencher o formulário da Dua Criativa.\n\nOrigem: ${origem} (${window.location.pathname})\nInteresse: ${form.interesse}\nMarca: ${form.marca || "Não informado"}\nInstagram: ${form.instagram || "Não informado"}\nFaturamento: ${form.faturamento}\nCidade: ${form.cidade}\nUrgência: ${form.urgencia}\nRota sugerida: ${rota.label}\nModelo de venda: ${form.modelo}${utmTexto ? `\nUTM: ${utmTexto}` : ""}\n\nQuero seguir com o próximo passo para a minha marca.`
+        `Olá! Me chamo ${form.name} e acabei de preencher o formulário da Dua Criativa.\n\nOrigem: ${origem} (${window.location.pathname})\nInteresse: ${interesseTexto}\nMarca: ${form.marca || "Não informado"}\nInstagram: ${form.instagram || "Não informado"}\nFaturamento: ${form.faturamento}\nCidade: ${form.cidade}\nUrgência: ${form.urgencia}\nRota sugerida: ${rota.label}\nModelo de venda: ${form.modelo}${utmTexto ? `\nUTM: ${utmTexto}` : ""}\n\nQuero seguir com o próximo passo para a minha marca.`
       );
       setTimeout(() => {
         window.open(`https://wa.me/${DUA_WA}?text=${msg}`, "_blank");
@@ -271,9 +291,7 @@ export default function LeadFormInterativo({
   }
 
   const opcoesPasso =
-    passo === 0
-      ? { campo: "interesse" as const, opcoes: INTERESSE_OPTIONS, titulo: "O que você procura para a sua marca?" }
-      : passo === 1
+    passo === 1
         ? { campo: "modelo" as const, opcoes: MODELO_OPTIONS, titulo: "Como sua marca vende hoje?" }
         : passo === 2
           ? { campo: "faturamento" as const, opcoes: FATURAMENTO_OPTIONS, titulo: "Qual o faturamento mensal da sua marca?" }
@@ -295,6 +313,37 @@ export default function LeadFormInterativo({
       <div className="mb-6 h-2 overflow-hidden rounded-full bg-zinc-100" aria-hidden="true">
         <div className="h-full rounded-full bg-lime-300 transition-all duration-300" style={{ width: `${progresso}%` }} />
       </div>
+
+      {passo === 0 && (
+        <fieldset>
+          <legend className="mb-1 text-lg font-extrabold tracking-tight text-zinc-950">O que você procura para a sua marca?</legend>
+          <p className="mb-4 text-sm text-zinc-500">Pode escolher mais de uma frente.</p>
+          <div className="space-y-2.5">
+            {INTERESSE_OPTIONS.map((opcao) => {
+              const ativa = interesses.includes(opcao);
+              return (
+                <button
+                  key={opcao}
+                  type="button"
+                  onClick={() => alternarInteresse(opcao)}
+                  aria-pressed={ativa}
+                  className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3.5 text-left font-semibold transition ${
+                    ativa
+                      ? "border-black bg-black text-white"
+                      : "border-zinc-200 bg-zinc-50 text-zinc-800 hover:border-black hover:bg-white"
+                  }`}
+                >
+                  <span>{opcao}</span>
+                  <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-sm font-extrabold ${ativa ? "border-lime-300 bg-lime-300 text-black" : "border-zinc-300 text-transparent"}`}>✓</span>
+                </button>
+              );
+            })}
+          </div>
+          <button type="button" onClick={avancar} disabled={interesses.length === 0} className="mt-5 w-full rounded-full bg-black py-4 font-extrabold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40">
+            Continuar{interesses.length > 1 ? ` com ${interesses.length} frentes` : ""}
+          </button>
+        </fieldset>
+      )}
 
       {opcoesPasso && (
         <fieldset>

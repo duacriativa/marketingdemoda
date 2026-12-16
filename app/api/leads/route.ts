@@ -16,6 +16,7 @@ export async function POST(req: NextRequest) {
       origem,
       origemSlug,
       interesse,
+      interesses,
       cidade,
       urgencia,
       roteamento,
@@ -77,7 +78,7 @@ Origem:
 ${origem || origemSlug || "Não informado"}
 
 Interesse:
-${interesse || "Não informado"}
+${interesse || (Array.isArray(interesses) ? interesses.join(", ") : "Não informado")}
 
 Cidade:
 ${cidade || "Não informado"}
@@ -132,6 +133,7 @@ Term: ${utmTerm}`;
           origem,
           origemSlug,
           interesse,
+          interesses: Array.isArray(interesses) ? interesses : interesse ? [interesse] : [],
           cidade,
           urgencia,
           roteamento,
