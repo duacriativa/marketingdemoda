@@ -138,7 +138,7 @@ export default function Home() {
               <span className="text-sm font-extrabold leading-tight">Stories<br />que vendem</span>
             </div>
             <div className="grid grid-cols-[1fr_1.14fr_1fr] items-end gap-2.5 sm:gap-6">
-              {[["Alit", "/feed-alit.jpg", "moda fitness"], ["Amiche", "/feed_amiche.jpg", "moda feminina"], ["FAV", "/feed-fav.jpg", "moda feminina"]].map(([nome, img, nicho], i) => (
+              {[["Alit", "/hero-alit.jpg", "moda fitness"], ["Amiche", "/hero-amiche.jpg", "moda feminina"], ["Flora Minha", "/hero-flora.jpg", "moda infantil"]].map(([nome, img, nicho], i) => (
                 <figure key={nome} className="min-w-0">
                   <div className={`relative mx-auto w-full ${i === 1 ? "max-w-[300px]" : "max-w-[260px]"}`}>
                     <span aria-hidden="true" className="absolute -left-[3px] top-20 h-10 w-[3px] rounded-l bg-zinc-700 sm:top-24 sm:h-12" />
@@ -147,7 +147,7 @@ export default function Home() {
                     <div className="relative rounded-[1.9rem] bg-zinc-950 p-[5px] shadow-[0_30px_70px_rgba(0,0,0,0.28)] ring-1 ring-zinc-700 sm:rounded-[2.7rem] sm:p-2">
                       <div className="relative overflow-hidden rounded-[1.6rem] bg-black sm:rounded-[2.25rem]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={img} alt={`Feed da ${nome}, cliente da Dua`} loading={i === 1 ? "eager" : "lazy"} className="aspect-[9/15] w-full object-cover" />
+                        <img src={img} alt={`Feed da ${nome}, cliente da Dua`} loading={i === 1 ? "eager" : "lazy"} className="aspect-[9/16] w-full object-cover object-top" />
                         <span aria-hidden="true" className="absolute left-1/2 top-1.5 flex h-4 w-14 -translate-x-1/2 items-center justify-end rounded-full bg-black pr-1.5 sm:top-2 sm:h-5 sm:w-20 sm:pr-2">
                           <span className="h-1.5 w-1.5 rounded-full bg-zinc-700 sm:h-2 sm:w-2" />
                         </span>
