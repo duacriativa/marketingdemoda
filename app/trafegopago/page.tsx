@@ -46,6 +46,12 @@ const modulos = [
 
 const metricas = ["Investimento", "Faturamento", "ROAS", "Ritmo de verba", "Custo por conversa", "Recompra"];
 
+const criativosFeja = [
+  { nome: "LUCRO POR PEÇA", img: "/feed_docecaju.jpeg", roas: "21,88x", cpa: "R$ 28,19", compras: "15", investimento: "R$ 422,86", detalhe: "5,35% param para ver · 0,88% clicam no link" },
+  { nome: "POST IG · REF 482", img: "/post-amiche.jpg", roas: "18,98x", cpa: "R$ 21,66", compras: "15", investimento: "R$ 324,95", detalhe: "9,02% param para ver o criativo" },
+  { nome: "POST IG", img: "/feed_amiche.jpg", roas: "15,76x", cpa: "R$ 34,26", compras: "8", investimento: "R$ 274,09", detalhe: "12,07% param para ver o criativo" },
+];
+
 const passos = [
   ["Diagnóstico", "A gente lê sua marca, seu canal de venda, seu ticket, sua grade e o que já foi testado antes de subir qualquer campanha."],
   ["Estrutura de campanhas", "Campanhas organizadas por objetivo: atrair gente nova, converter quem já demonstrou interesse e chamar a cliente de volta."],
@@ -90,10 +96,37 @@ function AdCard({ marca, img, legenda, cta, selo }: { marca: string; img: string
         <span className={`ml-auto rounded-full px-3 py-1 text-xs font-extrabold ${selo === "Escalar" ? "bg-[#C8F169] text-black" : "bg-amber-100 text-amber-800"}`}>{selo}</span>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={img} alt={`Prévia de anúncio da ${marca}`} loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
+      <img src={img} alt={`Prévia de anúncio da ${marca}`} loading="lazy" className="aspect-[4/5] w-full object-cover object-top sm:aspect-[5/4] lg:aspect-[4/5]" />
       <div className="px-4 py-3">
-        <p className="text-sm leading-relaxed text-zinc-700">{legenda}</p>
-        <span className="mt-3 block rounded-full bg-black py-2.5 text-center text-sm font-bold text-white">{cta}</span>
+        <p className="text-base font-medium leading-relaxed text-zinc-800">{legenda}</p>
+        <span className="mt-4 block rounded-full bg-black py-3.5 text-center text-base font-extrabold text-white">{cta}</span>
+      </div>
+    </article>
+  );
+}
+
+
+function CreativeCard({ nome, img, roas, cpa, compras, investimento, detalhe }: { nome: string; img: string; roas: string; cpa: string; compras: string; investimento: string; detalhe: string }) {
+  return (
+    <article className="overflow-hidden rounded-[1.75rem] bg-white text-zinc-950 shadow-[0_24px_70px_rgba(0,0,0,0.35)] ring-1 ring-white/20">
+      <div className="relative">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={img} alt={`Criativo real da Fêja, ${nome}`} loading="lazy" className="aspect-[4/3] w-full object-cover object-top" />
+        <span className="absolute left-4 top-4 rounded-full bg-[#C8F169] px-3.5 py-1.5 text-sm font-extrabold text-black shadow-lg">✓ Escalar</span>
+        <span className="absolute bottom-4 left-4 rounded-full bg-black/85 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">Fêja · criativo real</span>
+        <span className="absolute bottom-4 right-4 rounded-2xl bg-black px-4 py-2 text-right text-white shadow-lg">
+          <span className="block text-[10px] font-bold uppercase tracking-widest text-[#C8F169]">Retorno</span>
+          <span className="block text-2xl font-extrabold leading-none">{roas}</span>
+        </span>
+      </div>
+      <div className="p-5 sm:p-6">
+        <h3 className="truncate text-lg font-extrabold tracking-tight">{nome}</h3>
+        <p className="mt-1 text-sm font-medium text-zinc-500">{detalhe}</p>
+        <dl className="mt-5 grid grid-cols-3 divide-x divide-zinc-200 rounded-2xl bg-[#F7F7F1] py-4 text-center">
+          <div className="px-2"><dt className="text-[11px] font-bold uppercase tracking-wide text-zinc-500">Custo por compra</dt><dd className="mt-1 text-base font-extrabold sm:text-lg">{cpa}</dd></div>
+          <div className="px-2"><dt className="text-[11px] font-bold uppercase tracking-wide text-zinc-500">Compras</dt><dd className="mt-1 text-base font-extrabold sm:text-lg">{compras}</dd></div>
+          <div className="px-2"><dt className="text-[11px] font-bold uppercase tracking-wide text-zinc-500">Investimento</dt><dd className="mt-1 text-base font-extrabold sm:text-lg">{investimento}</dd></div>
+        </dl>
       </div>
     </article>
   );
@@ -203,7 +236,7 @@ export default function TrafegoPage() {
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Prévia de anúncio</span>
         <h2 className="mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">É assim que sua marca aparece para a cliente certa.</h2>
         <p className="mt-4 max-w-2xl text-zinc-600">Anúncio de moda precisa parar o dedo, gerar desejo e chamar para a compra. Cada criativo entra com objetivo, legenda e botão certos para o seu canal.</p>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-2">
           <AdCard marca="Amiche" img="/post-amiche.jpg" legenda="Nova coleção no ar. Peça desejo da semana, grade completa no site." cta="Comprar agora" selo="Escalar" />
           <AdCard marca="FAV" img="/post-fav.jpg" legenda="Look infantil para a data especial. Chama no WhatsApp e garante o tamanho." cta="Enviar mensagem" selo="Escalar" />
           <AdCard marca="Alit" img="/feed-alit.jpg" legenda="Conjunto que vai do treino para a rua. Zero transparência, P ao GG." cta="Comprar agora" selo="Otimizar" />
@@ -219,47 +252,51 @@ export default function TrafegoPage() {
           <p className="mt-4 max-w-2xl text-zinc-400">Nada de relatório confuso no fim do mês. No painel da Dua a equipe acompanha sua marca toda semana e decide com número, não com achismo.</p>
 
           <div className="mt-10 overflow-hidden rounded-[2rem] bg-[#101014] ring-1 ring-white/10">
-            <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-              <span className="text-sm font-bold">Painel de performance</span>
-              <span className="rounded-full bg-[#C8F169] px-3 py-1 text-xs font-bold text-black">Leitura semanal</span>
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 sm:px-6">
+              <div className="flex items-center gap-3">
+                <span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-zinc-600" /><i className="h-2.5 w-2.5 rounded-full bg-zinc-600" /><i className="h-2.5 w-2.5 rounded-full bg-[#C8F169]" /></span>
+                <span className="text-sm font-bold">DUA LAB · Insights Criativos</span>
+              </div>
+              <span className="rounded-full bg-[#C8F169] px-3 py-1 text-xs font-extrabold text-black">Leitura semanal</span>
             </div>
-            <div className="grid gap-3 p-6 sm:grid-cols-3">
-              {[["Quanto entrou", "Faturamento acompanhado junto do investimento, para você saber se o anúncio está se pagando."], ["Quanto custou cada compra", "Custo por compra e retorno lidos toda semana, sem relatório confuso."], ["Quem voltou a comprar", "Recompra acompanhada para a cliente não comprar uma vez só."]].map(([t, x]) => (
+            <div className="grid gap-3 p-5 sm:grid-cols-3 sm:p-6">
+              {[["Quanto entrou", "Faturamento x investimento", "w-11/12"], ["Quanto custou cada compra", "Custo por compra e retorno", "w-8/12"], ["Quem voltou a comprar", "Recompra acompanhada", "w-9/12"]].map(([t, x, w]) => (
                 <div key={t} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
                   <p className="font-extrabold text-[#C8F169]">{t}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{x}</p>
+                  <p className="mt-1 text-sm text-zinc-400">{x}</p>
+                  <div className="mt-5 flex h-12 items-end gap-1.5" aria-hidden="true">
+                    {["h-3", "h-5", "h-4", "h-7", "h-6", "h-9", "h-12"].map((h, i) => <span key={i} className={`${h} flex-1 rounded-t-md ${i === 6 ? "bg-[#C8F169]" : "bg-white/20"}`} />)}
+                  </div>
+                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div className={`h-full rounded-full bg-[#C8F169] ${w}`} /></div>
                 </div>
               ))}
             </div>
-            <div className="px-6 pb-6">
-              <div className="rounded-3xl bg-white p-6 text-zinc-950">
-                <span className="inline-block rounded-full bg-black px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#C8F169]">Insights Criativos</span>
-                <h3 className="mt-4 text-2xl font-extrabold tracking-tight">A gente descobre qual anúncio vende. E coloca mais verba nele.</h3>
-                <p className="mt-3 max-w-3xl leading-relaxed text-zinc-600">Mensuramos tudo e analisamos o dado no modo avançado: cada criativo é lido por quantas pessoas param para ver, quantas clicam, quanto custa cada compra, qual o retorno e quantas compras ele gerou. Com isso a decisão fica simples.</p>
-                <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                  {[["Escalar", "O anúncio está vendendo bem. A gente aumenta a verba com controle.", "bg-[#C8F169]"], ["Otimizar", "Tem potencial, mas precisa de ajuste de arte, legenda ou público.", "bg-amber-100"], ["Pausar e testar outro", "Não vendeu. Para de gastar e entra um criativo novo no lugar.", "bg-zinc-100"]].map(([t, x, cor]) => (
-                    <div key={t} className={`rounded-2xl p-5 ${cor}`}>
-                      <p className="font-extrabold">{t}</p>
-                      <p className="mt-2 text-sm leading-relaxed text-zinc-700">{x}</p>
-                    </div>
-                  ))}
+            <div className="px-5 pb-5 sm:px-6 sm:pb-6">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <span className="inline-block rounded-full bg-[#C8F169] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-black">Criativos reais de cliente</span>
+                  <h3 className="mt-3 max-w-2xl text-2xl font-extrabold tracking-tight sm:text-3xl">Leitura do painel da Dua, direto da Fêja.</h3>
                 </div>
-                <p className="mt-5 text-sm font-semibold text-zinc-700">Ritual toda semana: escalar o que vende, parar o que não vende e testar criativo novo. Sem achismo, com número na tela.</p>
+                <p className="max-w-sm text-sm leading-relaxed text-zinc-400">Mensuramos tudo e analisamos o dado no modo avançado. Quem vende, escala.</p>
+              </div>
+              <div className="mt-6 grid gap-5 lg:grid-cols-3">
+                {criativosFeja.map((c) => <CreativeCard key={c.nome} {...c} />)}
+              </div>
+              <div className="mt-5 grid gap-3 text-center sm:grid-cols-3">
+                <p className="rounded-2xl bg-[#C8F169] px-4 py-4 font-extrabold text-black">✓ Escalar o que vende</p>
+                <p className="rounded-2xl bg-amber-100 px-4 py-4 font-extrabold text-amber-900">↗ Otimizar o que tem potencial</p>
+                <p className="rounded-2xl bg-white/10 px-4 py-4 font-extrabold text-white ring-1 ring-white/10">✕ Pausar o que não vende</p>
               </div>
             </div>
-            <div className="grid gap-3 px-6 pb-6 sm:grid-cols-2 lg:grid-cols-4">
-              {modulos.map(([titulo, texto]) => (
-                <div key={titulo} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-                  <p className="font-extrabold">{titulo}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{texto}</p>
-                </div>
-              ))}
+            <div className="flex flex-wrap gap-2 border-t border-white/10 px-5 py-5 sm:px-6">
+              {modulos.map(([titulo]) => <span key={titulo} className="rounded-full bg-white/5 px-4 py-2 text-sm font-bold ring-1 ring-white/10">{titulo}</span>)}
+              <span className="rounded-full bg-white px-4 py-2 text-sm font-extrabold text-black">Ritual semanal: escalar, parar, testar</span>
             </div>
           </div>
           <div className="mt-8 text-center">
             <a href="#contact" className="inline-block rounded-full bg-[#C8F169] px-7 py-3.5 text-sm font-extrabold text-black transition hover:opacity-85">Quero esse acompanhamento na minha marca →</a>
           </div>
-          <p className="mt-4 text-xs text-zinc-500">Visual ilustrativo do painel. Os números reais da sua marca são apresentados e acompanhados com você.</p>
+          <p className="mt-4 text-xs text-zinc-500">Cards da Fêja com números reais da leitura do painel da Dua. Barras superiores são apenas visual da tela.</p>
         </div>
       </section>
 
@@ -278,21 +315,36 @@ export default function TrafegoPage() {
 
       <section id="cases" className="mx-auto max-w-6xl px-5 pb-16">
         <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Cases reais, número real</h2>
-        <div className="mt-10 grid gap-4 lg:grid-cols-3">
-          <article className="rounded-[2rem] bg-black p-8 text-white">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8F169]">Resultado da carteira</p>
-            <p className="mt-4 text-4xl font-extrabold leading-tight">Mais de R$ 30 milhões</p>
-            <p className="mt-3 leading-relaxed text-zinc-400">em vendas de clientes da Dua em 2025, com conteúdo, tráfego e recompra trabalhando juntos.</p>
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          <article className="overflow-hidden rounded-[2rem] bg-black text-white shadow-[0_24px_60px_rgba(0,0,0,0.18)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/bastidor5.jpg" alt="Equipe da Dua em produção para cliente de moda" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+            <div className="p-7 sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8F169]">Resultado da carteira · 2025</p>
+              <p className="mt-4 text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">R$ 30<br />milhões<span className="text-[#C8F169]">+</span></p>
+              <p className="mt-4 leading-relaxed text-zinc-400">em vendas de clientes da Dua, com conteúdo, tráfego e recompra trabalhando juntos.</p>
+            </div>
           </article>
-          <article className="rounded-[2rem] bg-white p-8 shadow-sm ring-1 ring-black/5">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Shop Cast · meta superada</p>
-            <p className="mt-4 text-4xl font-extrabold leading-tight">De R$ 30 mil para R$ 200 mil</p>
-            <p className="mt-3 leading-relaxed text-zinc-600">A Cast saiu de cerca de R$ 30 mil de faturamento e bateu R$ 200 mil em janeiro de 2025. O sonho deles era faturar R$ 100 mil. Em 15 dias de campanha, Stephanie Lima relatou R$ 79.037,57, quase o dobro do período anterior.</p>
+          <article className="overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.10)] ring-1 ring-black/5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/bastidor1.jpg" alt="Bastidor de produção da Dua para marca de moda" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+            <div className="p-7 sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Shop Cast · meta superada</p>
+              <p className="mt-4 text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">R$ 200 mil</p>
+              <p className="mt-3 text-lg font-bold">de cerca de R$ 30 mil, em janeiro de 2025.</p>
+              <p className="mt-3 leading-relaxed text-zinc-600">O sonho deles era faturar R$ 100 mil. Em 15 dias, Stephanie Lima relatou R$ 79.037,57, quase o dobro do período anterior.</p>
+            </div>
           </article>
-          <article className="rounded-[2rem] bg-white p-8 shadow-sm ring-1 ring-black/5">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Paneô Brasil · meta em andamento</p>
-            <p className="mt-4 text-4xl font-extrabold leading-tight">Meta de R$ 100 mil neste mês</p>
-            <p className="mt-3 leading-relaxed text-zinc-600">Meta de dezembro de 2026, com mais de 50 por cento já batida na metade do mês. A recompra ajuda: R$ 29.383,69 de receita com régua de recompra no comparativo analisado. Quem comprou, volta.</p>
+          <article className="overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.10)] ring-1 ring-black/5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/bastidor4.jpg" alt="Produção de conteúdo da Dua para cliente de moda" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+            <div className="p-7 sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Paneô Brasil · meta em andamento</p>
+              <p className="mt-4 text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">R$ 100 mil</p>
+              <p className="mt-3 text-lg font-bold">meta deste mês, mais de 50% batida.</p>
+              <div className="mt-5 h-3 overflow-hidden rounded-full bg-zinc-100"><div className="h-full w-[55%] rounded-full bg-[#A8E063]" /></div>
+              <p className="mt-4 leading-relaxed text-zinc-600">Dezembro de 2026, na metade do mês. Recompra de R$ 29.383,69 no comparativo analisado. Quem comprou, volta.</p>
+            </div>
           </article>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
