@@ -21,11 +21,28 @@ export const metadata: Metadata = {
 const WA = "https://wa.me/5585989011558?text=" + encodeURIComponent("Olá! Vim pela página de tráfego pago da Dua e quero conhecer o trabalho de vocês para a minha marca.");
 
 const logos = [
-  "/client-logo-1.png", "/client-logo-2.png", "/client-logo-3.png", "/client-logo-4.png", "/client-logo-5.png",
-  "/IMG_9361-removebg-preview.png", "/images-removebg-preview.png", "/MYSLA%20vinho.png",
-  "/logo%20amofrozinha%20pink.png",
-  "/ID%20VISUAL%20NARA%20PAIVA_LOGO%20PRINCIPAL%20FUNDO%20CLARO%20RETANGULAR_SEM%20FUNDO.png",
-  "/LOGO-AMICHE---2024---PNG---BLACK.png", "/NOVA%20MARCA-VERMELHA.png",
+  { src: "/client-logo-1.png", cls: "max-h-7 max-w-[118px]" },
+  { src: "/client-logo-2.png", cls: "max-h-9 max-w-[150px]" },
+  { src: "/client-logo-3.png", cls: "max-h-10 max-w-[72px]" },
+  { src: "/client-logo-4.png", cls: "max-h-9 max-w-[82px]" },
+  { src: "/client-logo-5.png", cls: "max-h-10 max-w-[104px]" },
+  { src: "/IMG_9361-removebg-preview.png", cls: "max-h-9 max-w-[104px]" },
+  { src: "/images-removebg-preview.png", cls: "max-h-11 max-w-[92px]" },
+  { src: "/MYSLA%20vinho.png", cls: "max-h-10 max-w-[128px]" },
+  { src: "/logo%20amofrozinha%20pink.png", cls: "max-h-11 max-w-[82px]" },
+  { src: "/ID%20VISUAL%20NARA%20PAIVA_LOGO%20PRINCIPAL%20FUNDO%20CLARO%20RETANGULAR_SEM%20FUNDO.png", cls: "max-h-10 max-w-[148px]" },
+  { src: "/LOGO-AMICHE---2024---PNG---BLACK.png", cls: "max-h-8 max-w-[142px]" },
+  { src: "/NOVA%20MARCA-VERMELHA.png", cls: "max-h-8 max-w-[150px]" },
+];
+
+const servicos = [
+  { icone: "↗", titulo: "Tráfego pago", texto: "Anúncios no Meta, no Google e no TikTok para a cliente certa, no momento certo da coleção." },
+  { icone: "▦", titulo: "Estratégia e calendário da moda", texto: "Planejamento alinhado a lançamentos, datas fortes, liquidações e giro de estoque." },
+  { icone: "◎", titulo: "Análise de CRO da loja", texto: "Olhamos onde a cliente trava na página e o que ajustar para o clique virar compra.", diferencial: true },
+  { icone: "▣", titulo: "E-commerce e Nuvemshop", texto: "Criamos sua loja do zero e ajudamos a administrar a operação. Somos parceiros Nuvemshop." },
+  { icone: "✦", titulo: "Criativos que vendem", texto: "Damos o direcionamento, editamos e criamos os anúncios a partir do material da sua marca." },
+  { icone: "◉", titulo: "Grupo VIP no WhatsApp", texto: "Nosso sistema ajuda a gerar conteúdo para o grupo, com lançamentos e ofertas para quem já conhece a marca.", diferencial: true },
+  { icone: "↻", titulo: "CRM e recompra com Dobrei", texto: "Conversas, pedidos e carteira de clientes organizados para quem comprou uma vez voltar a comprar." },
 ];
 
 const anuncios = [
@@ -49,18 +66,11 @@ const semana = [
   { marca: "Del Carmen", compras: "19", retorno: "11,71x", investimento: "R$ 340,18", custo: "R$ 17,90" },
 ];
 
-const metodo = [
-  ["1. Diagnóstico", "Entendemos sua marca, sua coleção e como você vende hoje."],
-  ["2. Estrutura", "Organizamos as campanhas para cada objetivo: vender, conversar e trazer gente nova."],
-  ["3. Criativos", "Definimos os anúncios com direção de moda, não só impulsionamento."],
-  ["4. Acompanhamento semanal", "Lemos os números toda semana e ajustamos o que precisa."],
-  ["5. Escala e recompra", "O que vende recebe mais investimento. Quem comprou é chamado de volta."],
-];
 
 const faq = [
   ["Quanto preciso investir em anúncios?", "Depende do seu ticket, da sua margem e do seu momento. Na reunião, indicamos uma verba inicial realista para a sua marca, sem número mágico."],
   ["Em quanto tempo vejo resultado?", "A primeira leitura séria acontece nas primeiras semanas de campanha. Anúncio de moda melhora com teste de criativo e ajuste contínuo, por isso o acompanhamento é semanal."],
-  ["Vocês criam os anúncios?", "Sim. A direção dos criativos faz parte do trabalho, e a Dua também produz conteúdo e captação para alimentar as campanhas."],
+  ["Vocês criam os anúncios?", "Sim. Damos o direcionamento, editamos e criamos os anúncios a partir do material da sua marca. A captação das imagens e vídeos fica com a sua equipe ou com parceiros de produção."],
   ["Funciona para e-commerce e para WhatsApp?", "Funciona para os dois. A estrutura muda conforme o seu canal: site, Instagram com WhatsApp, loja física ou atacado."],
   ["A conta de anúncios fica no meu nome?", "Sim. Trabalhamos na conta da sua marca, com você acompanhando investimento e resultado."],
   ["Quanto custa o serviço da Dua?", "O investimento é apresentado na reunião, depois de entender sua marca e o tamanho da operação. Sem preço escondido depois da proposta."],
@@ -69,6 +79,7 @@ const faq = [
 export default function TrafegoPagoPage() {
   return (
     <main className={`${sora.className} bg-[#f7f7f1] text-zinc-950`}>
+      <style>{`@keyframes dua-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}} .dua-marquee{animation:dua-marquee 36s linear infinite} .dua-marquee:hover{animation-play-state:paused} @media (prefers-reduced-motion: reduce){.dua-marquee{animation:none}}`}</style>
       <header className="sticky top-3 z-50 mx-auto flex max-w-6xl items-center justify-between gap-4 px-5">
         <div className="flex w-full items-center justify-between gap-4 rounded-full bg-white/95 py-2.5 pl-4 pr-2.5 shadow-lg shadow-black/5 ring-1 ring-black/5 backdrop-blur">
           <a href="#top" className="flex items-center gap-2.5">
@@ -80,7 +91,7 @@ export default function TrafegoPagoPage() {
           </a>
           <nav className="hidden items-center gap-6 text-sm font-semibold lg:flex">
             <a href="#painel">Painel</a>
-            <a href="#metodo">Método</a>
+            <a href="#servicos">Serviços</a>
             <a href="#cases">Cases</a>
             <a href="#dobrei">Dobrei</a>
           </nav>
@@ -125,13 +136,17 @@ export default function TrafegoPagoPage() {
         <p className="mt-5 text-xs text-zinc-500">Retorno é quanto a campanha gerou em vendas para cada real investido, no período indicado.</p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-16">
-        <p className="text-center text-xs font-extrabold uppercase tracking-widest text-zinc-500">Marcas de moda atendidas pela Dua</p>
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
-          {logos.map((logo) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={logo} src={logo} alt="" className="h-8 w-auto max-w-[130px] object-contain opacity-60 brightness-0" loading="lazy" />
-          ))}
+      <section aria-label="Marcas de moda atendidas pela Dua" className="overflow-hidden pb-16">
+        <p className="px-5 text-center text-xs font-extrabold uppercase tracking-widest text-zinc-500">Marcas de moda atendidas pela Dua</p>
+        <div className="relative mt-7 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+          <div className="dua-marquee flex w-max items-center gap-12 pr-12">
+            {[...logos, ...logos].map((logo, i) => (
+              <span key={i} className="flex h-12 w-[150px] shrink-0 items-center justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={logo.src} alt="" loading="lazy" className={`${logo.cls} h-auto w-auto shrink-0 object-contain opacity-60 brightness-0`} />
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -207,6 +222,27 @@ export default function TrafegoPagoPage() {
         </div>
       </section>
 
+      <section id="servicos" className="mx-auto max-w-6xl px-5 py-16">
+        <p className="w-fit rounded-full bg-[#dff5a8] px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest">O que a Dua faz</p>
+        <h2 className="mt-6 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">O que a Dua faz pela sua marca</h2>
+        <p className="mt-5 max-w-2xl leading-relaxed text-zinc-600">Tráfego não trabalha sozinho. A gente cuida das frentes que fazem a cliente clicar, comprar e voltar.</p>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {servicos.map((s) => (
+            <article key={s.titulo} className={`relative rounded-[1.75rem] bg-white p-6 shadow-sm ring-1 ${s.diferencial ? "ring-[#a8e063]" : "ring-black/5"}`}>
+              {s.diferencial ? <span className="absolute right-5 top-5 rounded-full bg-[#c8f169] px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest">Diferencial</span> : null}
+              <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#dff5a8] text-xl font-extrabold">{s.icone}</span>
+              <h3 className="mt-5 pr-20 text-lg font-extrabold leading-snug">{s.titulo}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600">{s.texto}</p>
+            </article>
+          ))}
+          <article className="rounded-[1.75rem] bg-black p-6 text-white sm:col-span-2 lg:col-span-2">
+            <h3 className="text-lg font-extrabold">Não sabe por onde começar?</h3>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-400">Na reunião, a gente olha sua marca e indica a frente que faz mais sentido para o seu momento.</p>
+            <a href="#contact" className="mt-5 inline-block rounded-full bg-[#c8f169] px-6 py-3 text-sm font-extrabold text-black">Agendar reunião</a>
+          </article>
+        </div>
+      </section>
+
       <section id="cases" className="mx-auto max-w-6xl px-5 py-16">
         <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Cases reais, número real</h2>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -230,18 +266,6 @@ export default function TrafegoPagoPage() {
             </div>
             <p className="mt-4 text-sm leading-relaxed text-zinc-600">A recompra ajuda: R$ 29.383,69 de receita com régua de recompra no comparativo analisado.</p>
           </article>
-        </div>
-      </section>
-
-      <section id="metodo" className="mx-auto max-w-6xl px-5 pb-16">
-        <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Como funciona o tráfego na Dua</h2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {metodo.map(([titulo, texto]) => (
-            <article key={titulo} className="rounded-[1.75rem] bg-white p-6 shadow-sm ring-1 ring-black/5">
-              <h3 className="font-extrabold">{titulo}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-600">{texto}</p>
-            </article>
-          ))}
         </div>
       </section>
 
