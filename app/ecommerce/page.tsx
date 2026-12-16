@@ -36,8 +36,8 @@ const logos = [
 ];
 
 const lojas = [
-  { marca: "Paneô Brasil", img: "/loja-paneo.jpg", dominio: "paneobrasil.com.br", url: "https://paneobrasil.com.br", texto: "Loja criada pela Dua, com meta de R$ 100 mil em dezembro de 2026 e recompra trabalhando junto." },
-  { marca: "Shop Cast", img: "/loja-cast.jpg", dominio: "shopcastoficial.com.br", url: "https://shopcastoficial.com.br", texto: "E-commerce que saiu de cerca de R$ 30 mil para R$ 200 mil no mês." },
+  { marca: "Paneô Brasil", img: "/loja-paneo.jpg", dominio: "paneobrasil.com.br", url: "https://www.paneobrasil.com.br", texto: "Loja criada pela Dua, com meta de R$ 100 mil em dezembro de 2026 e recompra trabalhando junto." },
+  { marca: "Shop Cast", img: "/loja-cast.jpg", dominio: "shopcastoficial.com.br", url: "https://www.shopcastoficial.com.br", texto: "E-commerce que saiu de cerca de R$ 30 mil para R$ 200 mil no mês." },
   { marca: "Doce Caju", img: "/loja-docecaju.jpg", dominio: "docecajubrasil.com.br", url: "https://docecajubrasil.com.br", texto: "Loja infantil criada pela Dua na Nuvemshop, pronta para vender com loja própria." },
 ];
 
