@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Sora } from "next/font/google";
 import { Suspense } from "react";
-import LeadForm from "@/components/LeadForm";
+import LeadFormInterativo from "@/components/LeadFormInterativo";
 
 const sora = Sora({ subsets: ["latin"], weight: ["400", "600", "700", "800"], display: "swap" });
 
@@ -326,7 +326,7 @@ export default function Home() {
               <h3 className="text-2xl font-extrabold tracking-tight">Agendar reunião estratégica</h3>
               <p className="mb-7 mt-2 text-sm text-zinc-500">Conte sobre a sua marca. O retorno chega no seu WhatsApp.</p>
               <Suspense fallback={<div className="flex h-40 items-center justify-center animate-pulse font-bold">Carregando...</div>}>
-                <LeadForm clientSlug="dua-criativa" />
+                <LeadFormInterativo clientSlug="dua-criativa" origem="LP oficial Dua" origemSlug="lp-oficial-dua" />
               </Suspense>
             </div>
           </div>
@@ -340,3 +340,4 @@ export default function Home() {
     </main>
   );
 }
+
