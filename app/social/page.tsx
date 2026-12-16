@@ -128,8 +128,6 @@ export default function SocialPage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full bg-white/90 py-2 pl-4 pr-2 shadow-[0_10px_40px_rgba(0,0,0,0.10)] ring-1 ring-black/5 backdrop-blur">
           <a href="#top" className="flex min-w-0 items-center gap-2.5" aria-label="Dua Criativa, início">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/dua/icone-dua.png" alt="" className="h-9 w-9 shrink-0 rounded-xl object-cover" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/dua/logo-dua-preta.png" alt="dua." className="h-7 w-auto object-contain sm:h-8" />
             <span className="hidden truncate text-sm text-zinc-500 lg:block">Social media para marcas de moda</span>
           </a>
@@ -334,9 +332,7 @@ export default function SocialPage() {
           <div className="grid items-start gap-12 lg:grid-cols-2">
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/dua/icone-dua.png" alt="" loading="lazy" className="h-14 w-14 rounded-2xl object-cover" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/dua/logo-dua-branca.png" alt="dua." loading="lazy" className="mt-5 h-11 w-auto object-contain" />
+              <img src="/dua/logo-dua-branca.png" alt="dua." loading="lazy" className="h-11 w-auto object-contain" />
               <h2 className="mt-7 text-3xl font-extrabold tracking-tight sm:text-5xl">Sua marca merece conteúdo que vende, com direção.</h2>
               <p className="mt-4 max-w-md leading-relaxed text-zinc-400">Preencha o cadastro e a gente te chama no WhatsApp para agendar a reunião estratégica e entender o momento da sua marca.</p>
               <p className="mt-8 text-sm text-zinc-500">Av. Santos Dumont, 5335, Sala 817, Papicu, Fortaleza · suporte@duacriativa.com · @duacriativa</p>
