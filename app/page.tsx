@@ -138,7 +138,7 @@ export default function Home() {
               <span className="text-sm font-extrabold leading-tight">Stories<br />que vendem</span>
             </div>
             <div className="grid grid-cols-[1fr_1.14fr_1fr] items-end gap-2.5 sm:gap-6">
-              {[["Amiche", "/feed_amiche.jpg", "moda feminina"], ["Flora", "/feed_flora.jpeg", "moda infantil"], ["Aya", "/feed_aya.jpeg", "moda fitness"]].map(([nome, img, nicho], i) => (
+              {[["Alit", "/feed-alit.jpg", "moda fitness"], ["Amiche", "/feed_amiche.jpg", "moda feminina"], ["FAV", "/feed-fav.jpg", "moda feminina"]].map(([nome, img, nicho], i) => (
                 <figure key={nome} className="min-w-0">
                   <div className={`relative mx-auto w-full ${i === 1 ? "max-w-[300px]" : "max-w-[260px]"}`}>
                     <span aria-hidden="true" className="absolute -left-[3px] top-20 h-10 w-[3px] rounded-l bg-zinc-700 sm:top-24 sm:h-12" />
