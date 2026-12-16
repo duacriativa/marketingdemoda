@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   icons: { icon: "/dua/icone-dua.png", shortcut: "/dua/icone-dua.png", apple: "/dua/icone-dua.png" },
   openGraph: {
     title: "Tráfego pago para marcas de moda · Dua Criativa",
-    description: "Anúncio com direção para a sua marca vender todo dia, com painel de performance e leitura semanal dos números.",
-    images: ["/feed_amiche.jpg"],
+    description: "Sua coleção vendendo todo dia, com anúncio lido no dado, painel de performance e leitura semanal dos números.",
+    images: ["/insights-criativos.jpg"],
     locale: "pt_BR",
     type: "website",
   },
@@ -47,9 +47,9 @@ const modulos = [
 const metricas = ["Investimento", "Faturamento", "ROAS", "Ritmo de verba", "Custo por conversa", "Recompra"];
 
 const criativosFeja = [
-  { nome: "LUCRO POR PEÇA", img: "/feed_docecaju.jpeg", roas: "21,88x", cpa: "R$ 28,19", compras: "15", investimento: "R$ 422,86", detalhe: "5,35% param para ver · 0,88% clicam no link" },
-  { nome: "POST IG · REF 482", img: "/post-amiche.jpg", roas: "18,98x", cpa: "R$ 21,66", compras: "15", investimento: "R$ 324,95", detalhe: "9,02% param para ver o criativo" },
-  { nome: "POST IG", img: "/feed_amiche.jpg", roas: "15,76x", cpa: "R$ 34,26", compras: "8", investimento: "R$ 274,09", detalhe: "12,07% param para ver o criativo" },
+  { nome: "LUCRO POR PEÇA", roas: "21,88x", cpa: "R$ 28,19", compras: "15", investimento: "R$ 422,86", detalhe: "5,35% param para ver · 0,88% clicam no link" },
+  { nome: "POST IG · REF 482", roas: "18,98x", cpa: "R$ 21,66", compras: "15", investimento: "R$ 324,95", detalhe: "9,02% param para ver o criativo" },
+  { nome: "POST IG", roas: "15,76x", cpa: "R$ 34,26", compras: "8", investimento: "R$ 274,09", detalhe: "12,07% param para ver o criativo" },
 ];
 
 const passos = [
@@ -84,7 +84,7 @@ function PostCard({ nome, img, nicho }: { nome: string; img: string; nicho: stri
   );
 }
 
-function AdCard({ marca, img, legenda, cta, selo }: { marca: string; img: string; legenda: string; cta: string; selo: string }) {
+function AdCard({ marca, img, legenda, cta, selo, retorno }: { marca: string; img: string; legenda: string; cta: string; selo: string; retorno?: string }) {
   return (
     <article className="overflow-hidden rounded-3xl bg-white shadow-[0_18px_50px_rgba(0,0,0,0.14)] ring-1 ring-black/5">
       <div className="flex items-center gap-3 px-4 py-3">
@@ -96,7 +96,11 @@ function AdCard({ marca, img, legenda, cta, selo }: { marca: string; img: string
         <span className={`ml-auto rounded-full px-3 py-1 text-xs font-extrabold ${selo === "Escalar" ? "bg-[#C8F169] text-black" : "bg-amber-100 text-amber-800"}`}>{selo}</span>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={img} alt={`Prévia de anúncio da ${marca}`} loading="lazy" className="aspect-[4/5] w-full object-cover object-top sm:aspect-[5/4] lg:aspect-[4/5]" />
+      <div className="relative">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={img} alt={`Anúncio real da ${marca}`} loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
+        {retorno ? <span className="absolute bottom-4 right-4 rounded-2xl bg-black px-4 py-2 text-right text-white shadow-lg"><span className="block text-[10px] font-bold uppercase tracking-widest text-[#C8F169]">Retorno</span><span className="block text-2xl font-extrabold leading-none">{retorno}</span></span> : null}
+      </div>
       <div className="px-4 py-3">
         <p className="text-base font-medium leading-relaxed text-zinc-800">{legenda}</p>
         <span className="mt-4 block rounded-full bg-black py-3.5 text-center text-base font-extrabold text-white">{cta}</span>
@@ -106,17 +110,17 @@ function AdCard({ marca, img, legenda, cta, selo }: { marca: string; img: string
 }
 
 
-function CreativeCard({ nome, img, roas, cpa, compras, investimento, detalhe }: { nome: string; img: string; roas: string; cpa: string; compras: string; investimento: string; detalhe: string }) {
+function CreativeCard({ nome, roas, cpa, compras, investimento, detalhe }: { nome: string; roas: string; cpa: string; compras: string; investimento: string; detalhe: string }) {
   return (
     <article className="overflow-hidden rounded-[1.75rem] bg-white text-zinc-950 shadow-[0_24px_70px_rgba(0,0,0,0.35)] ring-1 ring-white/20">
-      <div className="relative">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img} alt={`Criativo real da Fêja, ${nome}`} loading="lazy" className="aspect-[4/3] w-full object-cover object-top" />
-        <span className="absolute left-4 top-4 rounded-full bg-[#C8F169] px-3.5 py-1.5 text-sm font-extrabold text-black shadow-lg">✓ Escalar</span>
-        <span className="absolute bottom-4 left-4 rounded-full bg-black/85 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">Fêja · criativo real</span>
-        <span className="absolute bottom-4 right-4 rounded-2xl bg-black px-4 py-2 text-right text-white shadow-lg">
+      <div className="flex items-start justify-between gap-4 bg-black p-5 text-white sm:p-6">
+        <div>
+          <span className="rounded-full bg-[#C8F169] px-3.5 py-1.5 text-sm font-extrabold text-black">✓ Escalar</span>
+          <p className="mt-4 text-xs font-bold uppercase tracking-widest text-zinc-400">Fêja · criativo real no print acima</p>
+        </div>
+        <span className="rounded-2xl bg-white/10 px-4 py-2 text-right ring-1 ring-white/15">
           <span className="block text-[10px] font-bold uppercase tracking-widest text-[#C8F169]">Retorno</span>
-          <span className="block text-2xl font-extrabold leading-none">{roas}</span>
+          <span className="block text-3xl font-extrabold leading-none">{roas}</span>
         </span>
       </div>
       <div className="p-5 sm:p-6">
@@ -161,10 +165,10 @@ export default function TrafegoPage() {
       <section id="top" className="mx-auto max-w-6xl px-5 pb-10 pt-32 text-center sm:pt-40">
         <span className="inline-block rounded-full bg-black px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#C8F169]">Tráfego pago para marcas de moda</span>
         <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-          Anúncio com direção, para a sua marca vender todo dia.
+          Sua coleção vendendo todo dia, com anúncio lido no dado.
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg">
-          A Dua cuida do tráfego da sua marca de moda com criativo, estrutura de campanha, painel de performance e otimização semanal. Mais de R$ 30 milhões em vendas de clientes em 2025.
+          Criativo, oferta, campanha e recompra trabalhando juntos, com leitura semanal do que vende e do que precisa mudar. Mais de R$ 30 milhões em vendas de clientes em 2025.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a href="#contact" className="rounded-full bg-black px-7 py-3.5 text-sm font-bold text-white transition hover:opacity-85">
@@ -176,25 +180,12 @@ export default function TrafegoPage() {
         </div>
         <p className="mt-5 text-sm text-zinc-500">Reunião estratégica para entender sua marca, sua coleção e seu canal de venda.</p>
 
-        <div className="relative mx-auto mt-12 grid max-w-3xl grid-cols-[1fr_1.14fr_1fr] items-end gap-3 sm:gap-6">
-          <span className="absolute -top-4 left-0 z-10 hidden rounded-2xl bg-white px-3 py-2 text-left text-xs font-bold shadow-lg ring-1 ring-black/5 sm:block">✓ Painel de<br />performance</span>
-          <span className="absolute -top-4 right-0 z-10 rounded-2xl bg-white px-3 py-2 text-left text-xs font-bold shadow-lg ring-1 ring-black/5">✓ Otimização<br />toda semana</span>
-          <span className="absolute bottom-16 left-0 z-10 hidden rounded-2xl bg-black px-3 py-2 text-left text-xs font-bold text-white shadow-lg sm:block">✓ Criativo que<br />gera desejo</span>
-          {[
-            ["Alit", "/phone-alit.png", "moda fitness"],
-            ["Amiche", "/phone-amiche.png", "moda feminina"],
-            ["Flora Minha", "/phone-flora.png", "moda infantil"],
-          ].map(([nome, img, nicho]) => (
-            <figure key={nome} className="text-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img} alt={`Feed real da ${nome}, cliente da Dua`} className="mx-auto block h-auto w-full drop-shadow-[0_24px_40px_rgba(0,0,0,0.22)]" />
-              <figcaption className="mt-3">
-                <span className="block text-sm font-bold">{nome}</span>
-                <span className="block text-xs text-zinc-500">{nicho}</span>
-              </figcaption>
-            </figure>
-          ))}
+        <div className="relative mx-auto mt-12 grid max-w-5xl gap-5 text-left sm:grid-cols-3">
+          <AdCard marca="Fêja" img="/criativo-feja-1.jpg" legenda="LUCRO POR PEÇA. Criativo real de cliente, com decisão de escalar." cta="Comprar agora" selo="Escalar" retorno="21,88x" />
+          <AdCard marca="Fêja" img="/criativo-feja-2.jpg" legenda="POST IG · REF 482. Anúncio lido no painel, retorno acompanhado toda semana." cta="Comprar agora" selo="Escalar" retorno="18,98x" />
+          <AdCard marca="Fêja" img="/criativo-feja-3.jpg" legenda="POST IG. Quem para para ver, clica e compra entra na leitura da Dua." cta="Comprar agora" selo="Escalar" retorno="15,76x" />
         </div>
+        <p className="mt-5 text-sm text-zinc-500">Anúncios reais da Fêja, cliente da Dua. Retorno lido no painel de performance.</p>
       </section>
 
       <section className="py-10">
@@ -234,15 +225,13 @@ export default function TrafegoPage() {
 
       <section className="mx-auto max-w-6xl px-5 pb-16">
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Prévia de anúncio</span>
-        <h2 className="mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">É assim que sua marca aparece para a cliente certa.</h2>
+        <h2 className="mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">Anúncio real, decisão real: escalar, otimizar ou pausar.</h2>
         <p className="mt-4 max-w-2xl text-zinc-600">Anúncio de moda precisa parar o dedo, gerar desejo e chamar para a compra. Cada criativo entra com objetivo, legenda e botão certos para o seu canal.</p>
-        <div className="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-2">
-          <AdCard marca="Amiche" img="/post-amiche.jpg" legenda="Nova coleção no ar. Peça desejo da semana, grade completa no site." cta="Comprar agora" selo="Escalar" />
-          <AdCard marca="FAV" img="/post-fav.jpg" legenda="Look infantil para a data especial. Chama no WhatsApp e garante o tamanho." cta="Enviar mensagem" selo="Escalar" />
-          <AdCard marca="Alit" img="/feed-alit.jpg" legenda="Conjunto que vai do treino para a rua. Zero transparência, P ao GG." cta="Comprar agora" selo="Otimizar" />
-          <AdCard marca="Flora Minha" img="/feed_flora.jpeg" legenda="Vestido de festa infantil com caimento perfeito. Últimas peças da grade." cta="Enviar mensagem" selo="Otimizar" />
+        <div className="mx-auto mt-10 grid max-w-4xl gap-6 text-left sm:grid-cols-2">
+          <AdCard marca="Fêja" img="/criativo-feja-4.jpg" legenda="Video - 12.11. O anúncio chama atenção, mas a página ou o destino está segurando a venda. Decisão: otimizar o destino antes de escalar." cta="Comprar agora" selo="Otimizar" />
+          <AdCard marca="Fêja" img="/criativo-feja-5.jpg" legenda="AD 00 · Conjunto + Calça. Tem clique e interesse, mas a conversão trava no caminho. Decisão: ajustar oferta e destino, depois testar de novo." cta="Comprar agora" selo="Otimizar" />
         </div>
-        <p className="mt-4 text-xs text-zinc-500">Prévias ilustrativas com artes de clientes da Dua. O selo mostra a decisão da semana para cada criativo.</p>
+        <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-zinc-600">Nem todo anúncio bom vira venda sozinho. Quando a leitura mostra conversão travada no destino, a Dua mexe na página, na oferta ou no caminho de compra. É assim que verba deixa de vazar.</p>
       </section>
 
       <section id="painel" className="bg-black py-16 text-white">
@@ -371,7 +360,7 @@ export default function TrafegoPage() {
           </article>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {[1, 2, 3, 4].map((n) => (
+          {[2, 3, 6, 7].map((n) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={n} src={`/bastidor${n}.jpg`} alt="Bastidor de produção da Dua Criativa" loading="lazy" className="aspect-[4/5] w-full rounded-3xl object-cover" />
           ))}
