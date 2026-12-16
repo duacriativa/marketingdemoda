@@ -95,8 +95,6 @@ export default function EcommercePage() {
         <div className="flex w-full items-center justify-between gap-4 rounded-full bg-white/95 py-2.5 pl-4 pr-2.5 shadow-lg shadow-black/5 ring-1 ring-black/5 backdrop-blur">
           <a href="#top" className="flex items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/dua/icone-dua.png" alt="" className="h-9 w-9 rounded-xl object-cover" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/dua/logo-dua-preta.png" alt="dua." className="h-6 w-auto object-contain" />
             <span className="hidden text-sm text-zinc-500 md:inline">E-commerce para marcas de moda</span>
           </a>
@@ -348,9 +346,7 @@ export default function EcommercePage() {
         <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-2">
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/dua/icone-dua.png" alt="" className="h-12 w-12 rounded-2xl object-cover" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/dua/logo-dua-branca.png" alt="dua." className="mt-4 h-10 w-auto object-contain" />
+            <img src="/dua/logo-dua-branca.png" alt="dua." className="h-10 w-auto object-contain" />
             <h2 className="mt-8 text-3xl font-extrabold tracking-tight sm:text-5xl">Sua loja online vendendo todo dia, com acompanhamento de verdade.</h2>
             <p className="mt-4 max-w-md leading-relaxed text-zinc-400">Conta sobre a sua marca no formulário. O retorno chega no seu WhatsApp, com o próximo passo certo para o seu momento.</p>
             <p className="mt-8 text-sm text-zinc-500">Av. Santos Dumont, 5335, Sala 817, Papicu, Fortaleza · suporte@duacriativa.com</p>
