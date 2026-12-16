@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "E-commerce para marcas de moda · Dua Criativa",
     description: "Sua loja online vendendo todo dia, sem depender só do direct.",
-    images: ["/criativo-cast.jpg"],
+    images: ["/dua/icone-dua.png"],
     locale: "pt_BR",
     type: "website",
   },
@@ -36,18 +36,15 @@ const logos = [
 ];
 
 const lojas = [
-  { marca: "Fêja", img: "/criativo-feja-1.jpg", retorno: "21,88x", compras: "15 compras", texto: "Loja de atacado vendendo com anúncio acompanhado de perto." },
-  { marca: "Shop Cast", img: "/criativo-cast.jpg", retorno: "20,06x", compras: "18 compras", texto: "E-commerce que saiu de cerca de R$ 30 mil para R$ 200 mil no mês." },
-  { marca: "Paneô Brasil", img: "/criativo-paneo.jpg", retorno: "29,89x", compras: "21 compras", texto: "Loja online com meta de R$ 100 mil e recompra trabalhando junto." },
+  { marca: "Paneô Brasil", img: "/loja-paneo.jpg", dominio: "paneobrasil.com.br", url: "https://paneobrasil.com.br", texto: "Loja criada pela Dua, com meta de R$ 100 mil em dezembro de 2026 e recompra trabalhando junto." },
+  { marca: "Shop Cast", img: "/loja-cast.jpg", dominio: "shopcastoficial.com.br", url: "https://shopcastoficial.com.br", texto: "E-commerce que saiu de cerca de R$ 30 mil para R$ 200 mil no mês." },
+  { marca: "Doce Caju", img: "/loja-docecaju.jpg", dominio: "docecajubrasil.com.br", url: "https://docecajubrasil.com.br", texto: "Loja infantil criada pela Dua na Nuvemshop, pronta para vender com loja própria." },
 ];
 
 const lojasCriadas = [
-  { marca: "Paneô Brasil", img: "/loja-paneo.jpg", segmento: "Moda feminina", url: "https://paneobrasil.com.br" },
-  { marca: "Shop Cast", img: "/loja-cast.jpg", segmento: "Moda feminina", url: "https://shopcastoficial.com.br" },
-  { marca: "Doce Caju", img: "/loja-docecaju.jpg", segmento: "E-commerce de moda", url: "https://docecajubrasil.com.br" },
   { marca: "FAV", img: "/loja-fav.jpg", segmento: "Moda infantil", url: "https://clubfav.com.br" },
   { marca: "Be Only", img: "/loja-beonly.jpg", segmento: "Moda fitness", url: "https://beonlyfitness.com.br" },
-  { marca: "Daducha", img: "/loja-daducha.jpg", segmento: "E-commerce de moda", url: "https://daducha.com.br" },
+  { marca: "Daducha", img: "/loja-daducha.jpg", segmento: "Moda infantil", url: "https://daducha.com.br" },
 ];
 
 const dores = [
@@ -128,24 +125,28 @@ export default function EcommercePage() {
 
         <div className="mt-14 grid gap-5 text-left sm:grid-cols-3">
           {lojas.map((a) => (
-            <article key={a.img} className="overflow-hidden rounded-[1.75rem] bg-white shadow-sm ring-1 ring-black/5">
-              <div className="relative">
+            <a key={a.img} href={a.url} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-[1.75rem] bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-xl">
+              <div className="flex items-center gap-2 border-b border-black/5 bg-zinc-50 px-4 py-2.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-zinc-300" />
+                <span className="h-2.5 w-2.5 rounded-full bg-zinc-300" />
+                <span className="h-2.5 w-2.5 rounded-full bg-zinc-300" />
+                <span className="ml-2 truncate rounded-full bg-white px-3 py-1 text-[11px] font-bold text-zinc-500 ring-1 ring-black/5">{a.dominio}</span>
+              </div>
+              <div className="relative aspect-[4/3] overflow-hidden bg-zinc-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={a.img} alt={`Loja da ${a.marca} vendendo com a Dua`} className="aspect-[4/5] w-full object-cover" />
-                <span className="absolute bottom-3 right-3 rounded-2xl bg-black px-3.5 py-2 text-right text-white">
-                  <span className="block text-[10px] font-bold uppercase tracking-widest text-[#c8f169]">Retorno</span>
-                  <span className="block text-xl font-extrabold leading-none">{a.retorno}</span>
-                </span>
+                <img src={a.img} alt={`Loja ${a.marca} criada pela Dua na Nuvemshop`} className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
+                <span className="absolute left-3 top-3 rounded-full bg-black px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white">Loja criada pela Dua</span>
+                <span className="absolute bottom-3 right-3 rounded-full bg-[#c8f169] px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-black">Nuvemshop</span>
               </div>
               <div className="p-5">
-                <p className="text-xs font-extrabold uppercase tracking-widest text-zinc-500">{a.marca} · cliente real</p>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-zinc-500">{a.marca} · loja real</p>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-700">{a.texto}</p>
-                <p className="mt-3 text-xs font-bold text-zinc-700">{a.compras} pelo anúncio · 09 a 15 de dezembro de 2026.</p>
+                <p className="mt-3 text-xs font-extrabold text-zinc-950">Ver loja no ar →</p>
               </div>
-            </article>
+            </a>
           ))}
         </div>
-        <p className="mt-5 text-xs text-zinc-500">Retorno é quanto a campanha gerou em vendas para cada real investido, no período indicado.</p>
+        <p className="mt-5 text-xs text-zinc-500">Lojas reais criadas pela Dua na Nuvemshop. Clique em uma loja e veja no ar.</p>
       </section>
 
       <section aria-label="Marcas de moda atendidas pela Dua" className="overflow-hidden pb-16">
@@ -213,8 +214,8 @@ export default function EcommercePage() {
       <section id="lojas-criadas" className="mx-auto max-w-6xl px-5 pb-16">
         <p className="w-fit rounded-full bg-[#dff5a8] px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest">Lojas reais</p>
         <h2 className="mt-6 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">Lojas que a Dua criou</h2>
-        <p className="mt-5 max-w-2xl leading-relaxed text-zinc-600">Todas na Nuvemshop, criadas pela Dua para marcas de moda venderem com loja própria. Clique e veja cada loja no ar.</p>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <p className="mt-5 max-w-2xl leading-relaxed text-zinc-600">Paneô Brasil, Shop Cast e Doce Caju estão na primeira dobra. Aqui vão FAV, Be Only e Daducha: ao todo, 6 lojas na Nuvemshop criadas pela Dua. Clique e veja cada loja no ar.</p>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {lojasCriadas.map((loja) => (
             <a key={loja.marca} href={loja.url} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-[1.75rem] bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-xl">
               <div className="relative aspect-[4/3] overflow-hidden bg-zinc-100">
@@ -230,6 +231,14 @@ export default function EcommercePage() {
               </div>
             </a>
           ))}
+          <article className="flex flex-col justify-between rounded-[1.75rem] bg-black p-6 text-white shadow-sm">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-widest text-[#c8f169]">6 lojas criadas pela Dua</p>
+              <h3 className="mt-4 text-2xl font-extrabold leading-tight">Paneô, Cast, Doce Caju, FAV, Be Only e Daducha.</h3>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-400">Todas na Nuvemshop, criadas para marcas de moda venderem com loja própria, sem depender só do direct.</p>
+            </div>
+            <a href="#contact" className="mt-8 w-fit rounded-full bg-[#c8f169] px-5 py-2.5 text-sm font-extrabold text-black">Quero minha loja assim</a>
+          </article>
         </div>
       </section>
 
