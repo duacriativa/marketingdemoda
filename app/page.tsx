@@ -124,16 +124,44 @@ export default function Home() {
           </div>
           <p className="mt-4 text-sm text-zinc-500">Reunião estratégica para entender sua marca, sua coleção e seu canal de venda.</p>
 
-          <div className="mx-auto mt-12 grid max-w-3xl grid-cols-3 items-start gap-3 sm:gap-6">
-            {[["Amiche", "/feed_amiche.jpg"], ["Flora", "/feed_flora.jpeg"], ["Aya", "/feed_aya.jpeg"]].map(([nome, img], i) => (
-              <figure key={nome} className={i === 1 ? "sm:-mt-4" : ""}>
-                <div className="overflow-hidden rounded-[1.6rem] border-4 border-black bg-black shadow-[0_20px_50px_rgba(0,0,0,0.16)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img} alt={`Feed da ${nome}, cliente da Dua`} loading={i === 0 ? "eager" : "lazy"} className="aspect-[3/4] w-full object-cover" />
-                </div>
-                <figcaption className="mt-2.5 text-center text-sm font-semibold">{nome}</figcaption>
-              </figure>
-            ))}
+          <div className="relative mx-auto mt-14 max-w-4xl px-1 sm:px-6">
+            <div className="pointer-events-none absolute -top-5 left-0 z-20 hidden items-center gap-2 rounded-2xl bg-white px-3.5 py-2.5 text-left shadow-[0_16px_40px_rgba(0,0,0,0.14)] ring-1 ring-black/5 sm:flex lg:-left-6">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#C8F169] text-sm font-black">✓</span>
+              <span className="text-sm font-extrabold leading-tight">Grade<br />planejada</span>
+            </div>
+            <div className="pointer-events-none absolute -top-4 right-0 z-20 flex items-center gap-2 rounded-2xl bg-white px-3 py-2 text-left shadow-[0_16px_40px_rgba(0,0,0,0.14)] ring-1 ring-black/5 sm:-top-6 sm:px-3.5 sm:py-2.5 lg:-right-6">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-black text-xs font-black text-[#C8F169] sm:h-7 sm:w-7 sm:text-sm">✓</span>
+              <span className="text-xs font-extrabold leading-tight sm:text-sm">Conteúdo<br />toda semana</span>
+            </div>
+            <div className="pointer-events-none absolute bottom-16 left-0 z-20 hidden items-center gap-2 rounded-2xl bg-black px-3.5 py-2.5 text-left text-white shadow-[0_16px_40px_rgba(0,0,0,0.22)] lg:-left-8 lg:flex">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#C8F169] text-sm font-black text-black">✓</span>
+              <span className="text-sm font-extrabold leading-tight">Stories<br />que vendem</span>
+            </div>
+            <div className="grid grid-cols-[1fr_1.14fr_1fr] items-end gap-2.5 sm:gap-6">
+              {[["Amiche", "/feed_amiche.jpg", "moda feminina"], ["Flora", "/feed_flora.jpeg", "moda infantil"], ["Aya", "/feed_aya.jpeg", "moda fitness"]].map(([nome, img, nicho], i) => (
+                <figure key={nome} className="min-w-0">
+                  <div className={`relative mx-auto w-full ${i === 1 ? "max-w-[300px]" : "max-w-[260px]"}`}>
+                    <span aria-hidden="true" className="absolute -left-[3px] top-20 h-10 w-[3px] rounded-l bg-zinc-700 sm:top-24 sm:h-12" />
+                    <span aria-hidden="true" className="absolute -left-[3px] top-[8.5rem] h-14 w-[3px] rounded-l bg-zinc-700 sm:top-40 sm:h-16" />
+                    <span aria-hidden="true" className="absolute -right-[3px] top-28 h-16 w-[3px] rounded-r bg-zinc-700 sm:top-36 sm:h-20" />
+                    <div className="relative rounded-[1.9rem] bg-zinc-950 p-[5px] shadow-[0_30px_70px_rgba(0,0,0,0.28)] ring-1 ring-zinc-700 sm:rounded-[2.7rem] sm:p-2">
+                      <div className="relative overflow-hidden rounded-[1.6rem] bg-black sm:rounded-[2.25rem]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={img} alt={`Feed da ${nome}, cliente da Dua`} loading={i === 1 ? "eager" : "lazy"} className="aspect-[9/15] w-full object-cover" />
+                        <span aria-hidden="true" className="absolute left-1/2 top-1.5 flex h-4 w-14 -translate-x-1/2 items-center justify-end rounded-full bg-black pr-1.5 sm:top-2 sm:h-5 sm:w-20 sm:pr-2">
+                          <span className="h-1.5 w-1.5 rounded-full bg-zinc-700 sm:h-2 sm:w-2" />
+                        </span>
+                        <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-white/10" />
+                      </div>
+                    </div>
+                  </div>
+                  <figcaption className="mt-3 text-center">
+                    <span className="block truncate text-sm font-extrabold sm:text-base">{nome}</span>
+                    <span className="block truncate text-xs text-zinc-500 sm:text-sm">{nicho}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </section>
