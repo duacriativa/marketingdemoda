@@ -70,6 +70,19 @@ const faq = [
   ["E se eu ainda estou começando?", "Para marca em lançamento ou com pouco investimento, o Plano 90 Dias entrega a direção completa em PDF por R$ 297. Quando a marca ganha tração, a gestão entra para executar com você."],
 ];
 
+function PostCard({ nome, img, nicho }: { nome: string; img: string; nicho: string }) {
+  return (
+    <figure className="overflow-hidden rounded-3xl bg-black shadow-[0_18px_50px_rgba(0,0,0,0.16)] ring-1 ring-black/5">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={img} alt={`Post real da ${nome}, cliente de social media da Dua`} loading="lazy" className="block h-auto w-full" />
+      <figcaption className="flex items-baseline gap-2 bg-white px-4 py-3">
+        <span className="text-sm font-bold">{nome}</span>
+        <span className="text-xs text-zinc-500">{nicho}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 function FeedCard({ nome, img, nicho }: { nome: string; img: string; nicho: string }) {
   return (
     <figure className="overflow-hidden rounded-3xl bg-white shadow-[0_18px_50px_rgba(0,0,0,0.10)] ring-1 ring-black/5">
@@ -183,10 +196,10 @@ export default function Home() {
             <div>
               <p className="w-fit rounded-full bg-black px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[#C8F169]">✓ Com direção, grade planejada</p>
               <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5">
-                <FeedCard nome="Amiche" img="/feed_amiche.jpg" nicho="moda feminina" />
-                <FeedCard nome="Flora" img="/feed_flora.jpeg" nicho="moda feminina" />
+                <PostCard nome="Amiche" img="/post-amiche.jpg" nicho="moda feminina" />
+                <PostCard nome="FAV" img="/post-fav.jpg" nicho="moda infantil" />
               </div>
-              <p className="mt-5 text-sm leading-relaxed text-zinc-600">Feeds reais de clientes de social media da Dua. Não é post solto bonito, é grade planejada, com cada foto no lugar certo e cada semana empurrando a cliente para a conversa e para a venda.</p>
+              <p className="mt-5 text-sm leading-relaxed text-zinc-600">Posts reais de clientes de social media da Dua. Não é post solto bonito, é conteúdo dentro de uma grade planejada, com cada foto no lugar certo e cada semana empurrando a cliente para a conversa e para a venda.</p>
             </div>
           </div>
         </div>
