@@ -23,11 +23,73 @@ const MODELO_OPTIONS = [
 ];
 
 const FATURAMENTO_OPTIONS = [
-  "Menos de R$ 50k/mês",
-  "R$ 50k a R$ 100k/mês",
-  "R$ 100k a R$ 150k/mês",
-  "Acima de R$ 150k/mês",
+  "Ainda não faturo",
+  "Menos de R$ 10 mil",
+  "R$ 10 mil a R$ 20 mil",
+  "R$ 20 mil a R$ 30 mil",
+  "R$ 30 mil a R$ 50 mil",
+  "Acima de R$ 50 mil",
 ];
+
+const CIDADE_OPTIONS = ["Fortaleza", "Outra cidade do Ceará", "Outro estado"];
+
+const URGENCIA_OPTIONS = [
+  "Preciso resolver agora",
+  "Nas próximas semanas",
+  "Nos próximos meses",
+  "Só pesquisando por enquanto",
+];
+
+function calcularRota(faturamento: string, cidade: string, urgencia: string) {
+  if (faturamento === "Ainda não faturo" || faturamento === "Menos de R$ 10 mil") {
+    return {
+      slug: "plano-90-dias",
+      label: "Plano 90 Dias",
+      titulo: "Seu próximo passo é o Plano 90 Dias",
+      texto: "Para o momento da sua marca, o caminho mais inteligente é começar com direção pronta para executar, sem assumir um contrato mensal agora. O Plano 90 Dias custa R$ 297 no Pix e chega em PDF no seu WhatsApp em até 24h.",
+      cta: "Quero meu Plano 90 Dias por R$ 297",
+      href: "https://crm.duacriativa.com.br/plano-90-dias",
+    };
+  }
+  if (faturamento === "R$ 10 mil a R$ 20 mil" && cidade === "Fortaleza") {
+    return {
+      slug: "shooting-fortaleza",
+      label: "Shooting e captação em Fortaleza",
+      titulo: "Vamos falar de produção presencial",
+      texto: "Como sua marca está em Fortaleza, shooting e captação avulsa fazem sentido para elevar o conteúdo sem começar por um contrato grande. Abrimos seu WhatsApp para a equipe entender suas peças e montar o próximo passo.",
+      cta: "Continuar no WhatsApp",
+      href: "",
+    };
+  }
+  if (faturamento === "R$ 10 mil a R$ 20 mil") {
+    return {
+      slug: "trafego-com-direcao-conteudo",
+      label: "Tráfego pago com direção de conteúdo",
+      titulo: "Vamos aumentar a demanda com direção",
+      texto: "Fora de Fortaleza, o caminho é tráfego pago para trazer mais gente, com direção de conteúdo junto para o anúncio não queimar orçamento. O Plano 90 Dias pode guiar esse conteúdo enquanto a campanha roda. Abrimos seu WhatsApp para montar esse caminho.",
+      cta: "Continuar no WhatsApp",
+      href: "",
+    };
+  }
+  if (faturamento === "Acima de R$ 50 mil") {
+    return {
+      slug: urgencia === "Preciso resolver agora" ? "call-prioritaria-icp-urgente" : "call-prioritaria-icp",
+      label: urgencia === "Preciso resolver agora" ? "Call prioritária ICP, urgência agora" : "Call prioritária ICP",
+      titulo: "Sua marca tem perfil para conversar com a Dua",
+      texto: "Recebemos seu cadastro com prioridade pelo momento da marca. Abrimos seu WhatsApp para a equipe seguir com o agendamento da reunião estratégica.",
+      cta: "Continuar no WhatsApp",
+      href: "",
+    };
+  }
+  return {
+    slug: "call-comercial",
+    label: "Call comercial",
+    titulo: "Vamos conversar sobre o próximo passo",
+    texto: "Pelo faturamento da sua marca, já faz sentido uma conversa comercial para entender peças, canal de venda e a frente certa para começar. Abrimos seu WhatsApp para seguir com o agendamento.",
+    cta: "Continuar no WhatsApp",
+    href: "",
+  };
+}
 
 declare global {
   interface Window {
@@ -69,7 +131,10 @@ export default function LeadFormInterativo({
     interesse: "",
     modelo: "",
     faturamento: "",
+    cidade: "",
+    urgencia: "",
     name: "",
+    marca: "",
     instagram: "",
     whatsapp: "",
     email: "",
@@ -78,21 +143,21 @@ export default function LeadFormInterativo({
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
 
-  const totalPassos = 5;
+  const totalPassos = 7;
   const progresso = Math.round(((passo + 1) / totalPassos) * 100);
 
-  function escolher(campo: "interesse" | "modelo" | "faturamento", valor: string) {
+  function escolher(campo: "interesse" | "modelo" | "faturamento" | "cidade" | "urgencia", valor: string) {
     setForm((prev) => ({ ...prev, [campo]: valor }));
     setError("");
     setTimeout(() => setPasso((p) => Math.min(p + 1, totalPassos - 1)), 180);
   }
 
   function validarPasso(): boolean {
-    if (passo === 3 && form.name.trim().length < 2) {
+    if (passo === 5 && form.name.trim().length < 2) {
       setError("Conta pra gente o seu nome para continuar.");
       return false;
     }
-    if (passo === 4) {
+    if (passo === 6) {
       if (form.whatsapp.replace(/\D/g, "").length < 10) {
         setError("Confere o WhatsApp com DDD para a gente conseguir te chamar.");
         return false;
@@ -131,9 +196,14 @@ export default function LeadFormInterativo({
     // utm_source, utm_medium e utm_campaign para o CRM.
     // Origem e interesse vao embutidos nessa mesma URL e na
     // mensagem do WhatsApp, sem campo novo e sem quebrar schema.
+    const rota = calcularRota(form.faturamento, form.cidade, form.urgencia);
+    const observacoes = `Origem: ${origem} (${window.location.pathname}) | Interesse: ${form.interesse} | Faturamento: ${form.faturamento} | Cidade: ${form.cidade} | Urgência: ${form.urgencia} | Rota sugerida: ${rota.label}`;
     const sourceUrl = new URL(window.location.href);
     sourceUrl.searchParams.set("origem", origemSlug);
     sourceUrl.searchParams.set("interesse", form.interesse);
+    sourceUrl.searchParams.set("cidade", form.cidade);
+    sourceUrl.searchParams.set("urgencia", form.urgencia);
+    sourceUrl.searchParams.set("rota", rota.slug);
     Object.entries(utms).forEach(([k, v]) => sourceUrl.searchParams.set(k, v));
     if (document.referrer) sourceUrl.searchParams.set("referrer", document.referrer);
 
@@ -148,6 +218,16 @@ export default function LeadFormInterativo({
           instagram: form.instagram,
           faturamento: form.faturamento,
           modelo: form.modelo,
+          marca: form.marca,
+          origem,
+          origemSlug,
+          interesse: form.interesse,
+          cidade: form.cidade,
+          urgencia: form.urgencia,
+          roteamento: rota.label,
+          rota: rota.slug,
+          observacoes,
+          ...utms,
           clientSlug,
           source: sourceUrl.toString(),
         }),
@@ -162,7 +242,7 @@ export default function LeadFormInterativo({
         .map(([k, v]) => `${k}: ${v}`)
         .join(" | ");
       const msg = encodeURIComponent(
-        `Olá! Me chamo ${form.name} e acabei de preencher o formulário da Dua Criativa.\n\nOrigem: ${origem} (${window.location.pathname})\nInteresse: ${form.interesse}\nInstagram: ${form.instagram || "Não informado"}\nFaturamento: ${form.faturamento}\nModelo de venda: ${form.modelo}${utmTexto ? `\nUTM: ${utmTexto}` : ""}\n\nQuero agendar minha reunião estratégica!`
+        `Olá! Me chamo ${form.name} e acabei de preencher o formulário da Dua Criativa.\n\nOrigem: ${origem} (${window.location.pathname})\nInteresse: ${form.interesse}\nMarca: ${form.marca || "Não informado"}\nInstagram: ${form.instagram || "Não informado"}\nFaturamento: ${form.faturamento}\nCidade: ${form.cidade}\nUrgência: ${form.urgencia}\nRota sugerida: ${rota.label}\nModelo de venda: ${form.modelo}${utmTexto ? `\nUTM: ${utmTexto}` : ""}\n\nQuero seguir com o próximo passo para a minha marca.`
       );
       setTimeout(() => {
         window.open(`https://wa.me/${DUA_WA}?text=${msg}`, "_blank");
@@ -175,11 +255,17 @@ export default function LeadFormInterativo({
   }
 
   if (success) {
+    const rota = calcularRota(form.faturamento, form.cidade, form.urgencia);
     return (
       <div className="py-8 text-center">
         <div className="mb-4 text-4xl">🎉</div>
-        <h4 className="mb-2 text-xl font-extrabold text-zinc-950">Perfeito! Abrindo seu WhatsApp…</h4>
-        <p className="text-sm text-zinc-500">Nosso time vai confirmar em até 10 minutos.</p>
+        <h4 className="mb-2 text-xl font-extrabold text-zinc-950">{rota.titulo}</h4>
+        <p className="mx-auto max-w-md text-sm leading-relaxed text-zinc-500">{rota.texto}</p>
+        {rota.href && (
+          <a href={rota.href} className="mt-6 inline-flex rounded-full bg-black px-6 py-3.5 font-extrabold text-white transition hover:bg-zinc-800">
+            {rota.cta}
+          </a>
+        )}
       </div>
     );
   }
@@ -190,8 +276,12 @@ export default function LeadFormInterativo({
       : passo === 1
         ? { campo: "modelo" as const, opcoes: MODELO_OPTIONS, titulo: "Como sua marca vende hoje?" }
         : passo === 2
-          ? { campo: "faturamento" as const, opcoes: FATURAMENTO_OPTIONS, titulo: "Qual o faturamento mensal aproximado?" }
-          : null;
+          ? { campo: "faturamento" as const, opcoes: FATURAMENTO_OPTIONS, titulo: "Qual o faturamento mensal da sua marca?" }
+          : passo === 3
+            ? { campo: "cidade" as const, opcoes: CIDADE_OPTIONS, titulo: "Onde sua marca está?" }
+            : passo === 4
+              ? { campo: "urgencia" as const, opcoes: URGENCIA_OPTIONS, titulo: "Quando você quer resolver isso?" }
+              : null;
 
   const inputClass =
     "w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3.5 text-zinc-950 placeholder-zinc-400 outline-none transition focus:border-black focus:bg-white";
@@ -232,12 +322,16 @@ export default function LeadFormInterativo({
         </fieldset>
       )}
 
-      {passo === 3 && (
+      {passo === 5 && (
         <div className="space-y-4">
           <h4 className="text-lg font-extrabold tracking-tight text-zinc-950">Como a gente te chama?</h4>
           <div>
             <label htmlFor="lead-name" className="mb-1 block text-xs font-bold uppercase tracking-wide text-zinc-400">Nome e sobrenome *</label>
             <input id="lead-name" type="text" autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Seu nome" className={inputClass} />
+          </div>
+          <div>
+            <label htmlFor="lead-marca" className="mb-1 block text-xs font-bold uppercase tracking-wide text-zinc-400">Nome da marca</label>
+            <input id="lead-marca" type="text" autoComplete="organization" value={form.marca} onChange={(e) => setForm({ ...form, marca: e.target.value })} placeholder="Nome da sua marca" className={inputClass} />
           </div>
           <div>
             <label htmlFor="lead-instagram" className="mb-1 block text-xs font-bold uppercase tracking-wide text-zinc-400">Instagram da sua marca</label>
@@ -247,7 +341,7 @@ export default function LeadFormInterativo({
         </div>
       )}
 
-      {passo === 4 && (
+      {passo === 6 && (
         <div className="space-y-4">
           <h4 className="text-lg font-extrabold tracking-tight text-zinc-950">Para onde a gente te chama?</h4>
           <div>
