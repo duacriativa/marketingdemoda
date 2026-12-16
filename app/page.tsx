@@ -138,23 +138,10 @@ export default function Home() {
               <span className="text-sm font-extrabold leading-tight">Stories<br />que vendem</span>
             </div>
             <div className="grid grid-cols-[1fr_1.14fr_1fr] items-end gap-2.5 sm:gap-6">
-              {[["Alit", "/hero-alit.jpg", "moda fitness"], ["Amiche", "/hero-amiche.jpg", "moda feminina"], ["Flora Minha", "/hero-flora.jpg", "moda infantil"]].map(([nome, img, nicho], i) => (
+              {[["Alit", "/phone-alit.png", "moda fitness"], ["Amiche", "/phone-amiche.png", "moda feminina"], ["Flora Minha", "/phone-flora.png", "moda infantil"]].map(([nome, img, nicho], i) => (
                 <figure key={nome} className="min-w-0">
-                  <div className={`relative mx-auto w-full ${i === 1 ? "max-w-[300px]" : "max-w-[260px]"}`}>
-                    <span aria-hidden="true" className="absolute -left-[3px] top-20 h-10 w-[3px] rounded-l bg-zinc-700 sm:top-24 sm:h-12" />
-                    <span aria-hidden="true" className="absolute -left-[3px] top-[8.5rem] h-14 w-[3px] rounded-l bg-zinc-700 sm:top-40 sm:h-16" />
-                    <span aria-hidden="true" className="absolute -right-[3px] top-28 h-16 w-[3px] rounded-r bg-zinc-700 sm:top-36 sm:h-20" />
-                    <div className="relative rounded-[1.9rem] bg-zinc-950 p-[5px] shadow-[0_30px_70px_rgba(0,0,0,0.28)] ring-1 ring-zinc-700 sm:rounded-[2.7rem] sm:p-2">
-                      <div className="relative overflow-hidden rounded-[1.6rem] bg-black sm:rounded-[2.25rem]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={img} alt={`Feed da ${nome}, cliente da Dua`} loading={i === 1 ? "eager" : "lazy"} className="aspect-[9/16] w-full object-cover object-top" />
-                        <span aria-hidden="true" className="absolute left-1/2 top-1.5 flex h-4 w-14 -translate-x-1/2 items-center justify-end rounded-full bg-black pr-1.5 sm:top-2 sm:h-5 sm:w-20 sm:pr-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-zinc-700 sm:h-2 sm:w-2" />
-                        </span>
-                        <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-white/10" />
-                      </div>
-                    </div>
-                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img} alt={`Celular com o feed da ${nome}, cliente da Dua`} loading={i === 1 ? "eager" : "lazy"} className={`mx-auto block h-auto w-full drop-shadow-[0_30px_50px_rgba(0,0,0,0.25)] ${i === 1 ? "max-w-[320px]" : "max-w-[280px]"}`} />
                   <figcaption className="mt-3 text-center">
                     <span className="block truncate text-sm font-extrabold sm:text-base">{nome}</span>
                     <span className="block truncate text-xs text-zinc-500 sm:text-sm">{nicho}</span>
