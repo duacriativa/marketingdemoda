@@ -11,6 +11,9 @@ export async function POST(req: NextRequest) {
       instagram,
       faturamento,
       modelo,
+      tipoMarca,
+      canalVenda,
+      tipoVenda,
       source,
       marca,
       origem,
@@ -71,6 +74,15 @@ ${faturamento}
 Qual o seu modelo de venda?
 ${modelo}
 
+Tipo de marca:
+${tipoMarca || "Não informado"}
+
+Canal de venda:
+${canalVenda || "Não informado"}
+
+Vende no:
+${tipoVenda || "Não informado"}
+
 Nome da marca:
 ${marca || "Não informado"}
 
@@ -122,6 +134,9 @@ Term: ${utmTerm}`;
           instagram,
           faturamento,
           modelo,
+          tipoMarca,
+          canalVenda,
+          tipoVenda,
           clientSlug: body.clientSlug || "dua-criativa",
           stageName: body.stageName || "Novo Cadastro",
           utmSource,

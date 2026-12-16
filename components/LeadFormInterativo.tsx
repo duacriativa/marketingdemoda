@@ -14,13 +14,20 @@ const INTERESSE_OPTIONS = [
   "Ainda não sei, quero orientação",
 ];
 
-const MODELO_OPTIONS = [
-  "E-commerce próprio",
-  "Instagram/WhatsApp",
-  "Marketplace (Shopee, Mercado Livre)",
-  "Loja física + online",
-  "Atacado",
+const TIPO_MARCA_OPTIONS = [
+  "Fabricante",
+  "Revendedora",
+  "Marca própria com produção terceirizada",
 ];
+
+const CANAL_VENDA_OPTIONS = [
+  "Loja física",
+  "Loja online",
+  "Loja física e online",
+  "Só Instagram e WhatsApp",
+];
+
+const TIPO_VENDA_OPTIONS = ["Varejo", "Atacado", "Varejo e atacado"];
 
 const FATURAMENTO_OPTIONS = [
   "Ainda não faturo",
@@ -129,7 +136,9 @@ export default function LeadFormInterativo({
   const [passo, setPasso] = useState(0);
   const [interesses, setInteresses] = useState<string[]>([]);
   const [form, setForm] = useState({
-    modelo: "",
+    tipoMarca: "",
+    canalVenda: "",
+    tipoVenda: "",
     faturamento: "",
     cidade: "",
     urgencia: "",
@@ -143,10 +152,13 @@ export default function LeadFormInterativo({
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
 
-  const totalPassos = 7;
+  const totalPassos = 9;
   const progresso = Math.round(((passo + 1) / totalPassos) * 100);
 
   const interesseTexto = interesses.join(", ");
+  const modeloTexto = [form.tipoMarca, form.canalVenda, form.tipoVenda]
+    .filter(Boolean)
+    .join(", ");
 
   function alternarInteresse(valor: string) {
     setError("");
@@ -161,7 +173,7 @@ export default function LeadFormInterativo({
     });
   }
 
-  function escolher(campo: "modelo" | "faturamento" | "cidade" | "urgencia", valor: string) {
+  function escolher(campo: "tipoMarca" | "canalVenda" | "tipoVenda" | "faturamento" | "cidade" | "urgencia", valor: string) {
     setForm((prev) => ({ ...prev, [campo]: valor }));
     setError("");
     setTimeout(() => setPasso((p) => Math.min(p + 1, totalPassos - 1)), 180);
@@ -172,11 +184,11 @@ export default function LeadFormInterativo({
       setError("Escolhe pelo menos uma frente para continuar.");
       return false;
     }
-    if (passo === 5 && form.name.trim().length < 2) {
+    if (passo === 7 && form.name.trim().length < 2) {
       setError("Conta pra gente o seu nome para continuar.");
       return false;
     }
-    if (passo === 6) {
+    if (passo === 8) {
       if (form.whatsapp.replace(/\D/g, "").length < 10) {
         setError("Confere o WhatsApp com DDD para a gente conseguir te chamar.");
         return false;
@@ -216,10 +228,13 @@ export default function LeadFormInterativo({
     // Origem e interesse vao embutidos nessa mesma URL e na
     // mensagem do WhatsApp, sem campo novo e sem quebrar schema.
     const rota = calcularRota(form.faturamento, form.cidade, form.urgencia);
-    const observacoes = `Origem: ${origem} (${window.location.pathname}) | Interesse: ${interesseTexto} | Faturamento: ${form.faturamento} | Cidade: ${form.cidade} | Urgência: ${form.urgencia} | Rota sugerida: ${rota.label}`;
+    const observacoes = `Origem: ${origem} (${window.location.pathname}) | Interesse: ${interesseTexto} | Tipo de marca: ${form.tipoMarca} | Canal de venda: ${form.canalVenda} | Vende no: ${form.tipoVenda} | Faturamento: ${form.faturamento} | Cidade: ${form.cidade} | Urgência: ${form.urgencia} | Rota sugerida: ${rota.label}`;
     const sourceUrl = new URL(window.location.href);
     sourceUrl.searchParams.set("origem", origemSlug);
     sourceUrl.searchParams.set("interesse", interesseTexto);
+    sourceUrl.searchParams.set("tipo_marca", form.tipoMarca);
+    sourceUrl.searchParams.set("canal_venda", form.canalVenda);
+    sourceUrl.searchParams.set("tipo_venda", form.tipoVenda);
     sourceUrl.searchParams.set("cidade", form.cidade);
     sourceUrl.searchParams.set("urgencia", form.urgencia);
     sourceUrl.searchParams.set("rota", rota.slug);
@@ -236,7 +251,10 @@ export default function LeadFormInterativo({
           email: form.email,
           instagram: form.instagram,
           faturamento: form.faturamento,
-          modelo: form.modelo,
+          modelo: modeloTexto,
+          tipoMarca: form.tipoMarca,
+          canalVenda: form.canalVenda,
+          tipoVenda: form.tipoVenda,
           marca: form.marca,
           origem,
           origemSlug,
@@ -262,7 +280,7 @@ export default function LeadFormInterativo({
         .map(([k, v]) => `${k}: ${v}`)
         .join(" | ");
       const msg = encodeURIComponent(
-        `Olá! Me chamo ${form.name} e acabei de preencher o formulário da Dua Criativa.\n\nOrigem: ${origem} (${window.location.pathname})\nInteresse: ${interesseTexto}\nMarca: ${form.marca || "Não informado"}\nInstagram: ${form.instagram || "Não informado"}\nFaturamento: ${form.faturamento}\nCidade: ${form.cidade}\nUrgência: ${form.urgencia}\nRota sugerida: ${rota.label}\nModelo de venda: ${form.modelo}${utmTexto ? `\nUTM: ${utmTexto}` : ""}\n\nQuero seguir com o próximo passo para a minha marca.`
+        `Olá! Me chamo ${form.name} e acabei de preencher o formulário da Dua Criativa.\n\nOrigem: ${origem} (${window.location.pathname})\nInteresse: ${interesseTexto}\nMarca: ${form.marca || "Não informado"}\nInstagram: ${form.instagram || "Não informado"}\nFaturamento: ${form.faturamento}\nCidade: ${form.cidade}\nUrgência: ${form.urgencia}\nRota sugerida: ${rota.label}\nTipo de marca: ${form.tipoMarca}\nCanal de venda: ${form.canalVenda}\nVende no: ${form.tipoVenda}${utmTexto ? `\nUTM: ${utmTexto}` : ""}\n\nQuero seguir com o próximo passo para a minha marca.`
       );
       setTimeout(() => {
         window.open(`https://wa.me/${DUA_WA}?text=${msg}`, "_blank");
@@ -292,14 +310,18 @@ export default function LeadFormInterativo({
 
   const opcoesPasso =
     passo === 1
-        ? { campo: "modelo" as const, opcoes: MODELO_OPTIONS, titulo: "Como sua marca vende hoje?" }
-        : passo === 2
-          ? { campo: "faturamento" as const, opcoes: FATURAMENTO_OPTIONS, titulo: "Qual o faturamento mensal da sua marca?" }
-          : passo === 3
-            ? { campo: "cidade" as const, opcoes: CIDADE_OPTIONS, titulo: "Onde sua marca está?" }
-            : passo === 4
-              ? { campo: "urgencia" as const, opcoes: URGENCIA_OPTIONS, titulo: "Quando você quer resolver isso?" }
-              : null;
+      ? { campo: "tipoMarca" as const, opcoes: TIPO_MARCA_OPTIONS, titulo: "Sua marca é:" }
+      : passo === 2
+        ? { campo: "canalVenda" as const, opcoes: CANAL_VENDA_OPTIONS, titulo: "Onde você vende hoje?" }
+        : passo === 3
+          ? { campo: "tipoVenda" as const, opcoes: TIPO_VENDA_OPTIONS, titulo: "Você vende no:" }
+          : passo === 4
+            ? { campo: "faturamento" as const, opcoes: FATURAMENTO_OPTIONS, titulo: "Qual o faturamento mensal da sua marca?" }
+            : passo === 5
+              ? { campo: "cidade" as const, opcoes: CIDADE_OPTIONS, titulo: "Onde sua marca está?" }
+              : passo === 6
+                ? { campo: "urgencia" as const, opcoes: URGENCIA_OPTIONS, titulo: "Quando você quer resolver isso?" }
+                : null;
 
   const inputClass =
     "w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3.5 text-zinc-950 placeholder-zinc-400 outline-none transition focus:border-black focus:bg-white";
@@ -371,7 +393,7 @@ export default function LeadFormInterativo({
         </fieldset>
       )}
 
-      {passo === 5 && (
+      {passo === 7 && (
         <div className="space-y-4">
           <h4 className="text-lg font-extrabold tracking-tight text-zinc-950">Como a gente te chama?</h4>
           <div>
@@ -390,7 +412,7 @@ export default function LeadFormInterativo({
         </div>
       )}
 
-      {passo === 6 && (
+      {passo === 8 && (
         <div className="space-y-4">
           <h4 className="text-lg font-extrabold tracking-tight text-zinc-950">Para onde a gente te chama?</h4>
           <div>
