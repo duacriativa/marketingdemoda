@@ -279,6 +279,29 @@ export default function TrafegoPage() {
                 </div>
                 <p className="max-w-sm text-sm leading-relaxed text-zinc-400">Mensuramos tudo e analisamos o dado no modo avançado. Quem vende, escala.</p>
               </div>
+              <figure className="mt-8 overflow-hidden rounded-[1.75rem] bg-black ring-1 ring-white/15 shadow-[0_28px_80px_rgba(0,0,0,0.45)]">
+                <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
+                  <span className="flex items-center gap-2 text-xs font-bold text-zinc-300"><span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-zinc-600" /><i className="h-2.5 w-2.5 rounded-full bg-zinc-600" /><i className="h-2.5 w-2.5 rounded-full bg-[#C8F169]" /></span> DUA LAB · Insights Criativos</span>
+                  <span className="rounded-full bg-[#C8F169] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-black">Print real</span>
+                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/insights-criativos.jpg" alt="Print real do painel Insights Criativos da Dua com criativos da cliente Fêja e métricas de performance" loading="lazy" className="w-full object-cover" />
+                <figcaption className="border-t border-white/10 px-4 py-3 text-xs leading-relaxed text-zinc-400 sm:px-5">Print real do painel da Dua, cliente Fêja. Cada criativo é lido por retorno, custo por compra, compras e sinais de atenção para decidir o próximo passo.</figcaption>
+              </figure>
+              <div className="mt-5 rounded-[1.75rem] bg-[#C8F169] p-5 text-black sm:p-6">
+                <div className="flex flex-wrap items-end justify-between gap-2">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.18em]">Números reais do painel · Fêja</p>
+                  <p className="text-sm font-bold">09 a 15 de dezembro de 2026</p>
+                </div>
+                <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-5">
+                  {[["84", "compras"], ["12,88x", "ROAS"], ["R$ 3.133,85", "investimento"], ["R$ 37,31", "custo por compra"], ["33,11x", "maior retorno de criativo"]].map(([valor, rotulo]) => (
+                    <div key={rotulo}>
+                      <p className="text-3xl font-extrabold tracking-tight sm:text-4xl">{valor}</p>
+                      <p className="mt-1 text-sm font-semibold text-black/65">{rotulo}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
               <div className="mt-6 grid gap-5 lg:grid-cols-3">
                 {criativosFeja.map((c) => <CreativeCard key={c.nome} {...c} />)}
               </div>
@@ -296,7 +319,7 @@ export default function TrafegoPage() {
           <div className="mt-8 text-center">
             <a href="#contact" className="inline-block rounded-full bg-[#C8F169] px-7 py-3.5 text-sm font-extrabold text-black transition hover:opacity-85">Quero esse acompanhamento na minha marca →</a>
           </div>
-          <p className="mt-4 text-xs text-zinc-500">Cards da Fêja com números reais da leitura do painel da Dua. Barras superiores são apenas visual da tela.</p>
+          <p className="mt-4 text-xs text-zinc-500">Print e números reais da Fêja, lidos do painel da Dua em 16 de dezembro de 2026. Barras superiores são apenas visual da tela.</p>
         </div>
       </section>
 
