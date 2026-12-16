@@ -125,16 +125,18 @@ type Props = {
   clientSlug: string;
   origem?: string;
   origemSlug?: string;
+  interesseInicial?: string[];
 };
 
 export default function LeadFormInterativo({
   clientSlug,
   origem = "LP oficial Dua",
   origemSlug = "lp-oficial-dua",
+  interesseInicial = [],
 }: Props) {
   const searchParams = useSearchParams();
   const [passo, setPasso] = useState(0);
-  const [interesses, setInteresses] = useState<string[]>([]);
+  const [interesses, setInteresses] = useState<string[]>(interesseInicial);
   const [form, setForm] = useState({
     tipoMarca: "",
     canalVenda: "",
