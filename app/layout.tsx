@@ -12,6 +12,7 @@ const montserrat = Montserrat({
   display: "swap",
 });
 export const metadata: Metadata = {
+  metadataBase: new URL("https://duacriativa.com"),
   title: "Dua Criativa - Agência de Marketing para Moda",
   description: "A Dua é a agência que pensa como sócia, executa como time interno e estrutura marcas de moda para escalar sem improviso.",
   verification: {

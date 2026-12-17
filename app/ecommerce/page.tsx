@@ -324,7 +324,7 @@ export default function EcommercePage() {
               <li>✕ Quem procura promessa milagrosa sem investir</li>
             </ul>
             <p className="mt-5 text-sm text-zinc-600">
-              Está começando? O <a href="https://crm.duacriativa.com.br/plano-90-dias" className="font-bold underline underline-offset-4">Plano 90 Dias por R$ 297</a> organiza sua marca antes da loja.
+              Está começando? O <a href="/plano-90-dias" className="font-bold underline underline-offset-4">Plano 90 Dias por R$ 297</a> organiza sua marca antes da loja.
             </p>
           </article>
         </div>
