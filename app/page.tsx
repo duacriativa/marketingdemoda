@@ -38,10 +38,10 @@ const dores = [
 ];
 
 const servicos = [
-  { titulo: "Gestão de redes sociais e conteúdo", dor: "Feed parado, Stories sem sequência e post feito na correria.", entrega: "Estratégia, calendário, roteiros, artes, legendas e Stories pensados para gerar desejo e conversa todo dia.", cta: "Quero conteúdo com direção", href: "#contact" },
+  { titulo: "Gestão de redes sociais e conteúdo", dor: "Feed parado, Stories sem sequência e post feito na correria.", entrega: "Estratégia, calendário, roteiros, artes, legendas e Stories pensados para gerar desejo e conversa todo dia.", cta: "Ver social e conteúdo", href: "/social" },
   { titulo: "Tráfego pago", dor: "Anúncio rodando sem saber qual peça, qual público e qual oferta empurrar.", entrega: "Campanhas para moda com criativo certo, leitura de grade e estoque e otimização toda semana.", cta: "Ver tráfego pago", href: "/trafegopago" },
   { titulo: "Produção de shooting e captação", dor: "Peça boa fotografada de qualquer jeito não passa desejo.", entrega: "Direção, produção e captação de foto e vídeo para coleção, provador, look completo e campanha.", cta: "Quero produzir melhor", href: "#contact" },
-  { titulo: "Criação de e-commerce", dor: "Vender só no direct trava o crescimento e come seu tempo.", entrega: "Loja online organizada para a cliente comprar sem fricção, com página de produto que ajuda a vender.", cta: "Quero minha loja online", href: "#contact" },
+  { titulo: "Criação de e-commerce", dor: "Vender só no direct trava o crescimento e come seu tempo.", entrega: "Loja online organizada para a cliente comprar sem fricção, com página de produto que ajuda a vender.", cta: "Ver e-commerce", href: "/ecommerce" },
   { titulo: "CRM e recompra", dor: "Cliente compra uma vez e some, e você paga de novo para trazer outra.", entrega: "Gestão de CRM e o Dobrei, nosso CRM para lojistas de moda, com cadência de recompra no WhatsApp e no Instagram.", cta: "Quero vender de novo", href: "#contact" },
   { titulo: "Páginas de vendas", dor: "Tráfego caindo numa página que não explica, não prova e não converte.", entrega: "Página feita para a oferta, com copy, prova visual e caminho curto até o cadastro ou a compra.", cta: "Quero uma página que vende", href: "#contact" },
 ];
