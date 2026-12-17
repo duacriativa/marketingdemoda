@@ -8,7 +8,7 @@ const sora = Sora({ subsets: ["latin"], weight: ["400", "600", "700", "800"], di
 export const metadata: Metadata = {
   title: "Social media para marcas de moda · Dua Criativa",
   description: "Gestão de redes sociais e conteúdo para marcas de moda: estratégia, calendário, roteiros, captação, Stories, posts e Reels com direção para gerar desejo e vender todo dia.",
-  icons: { icon: "/dua/icone-dua.png", shortcut: "/dua/icone-dua.png", apple: "/dua/icone-dua.png" },
+  icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
   openGraph: {
     title: "Social media para marcas de moda · Dua Criativa",
     description: "Conteúdo com direção para a sua marca gerar desejo, conversa e venda todo dia, sem improviso.",
