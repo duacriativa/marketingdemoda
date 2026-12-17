@@ -304,7 +304,7 @@ export default function TrafegoPagoPage() {
               <li>✕ Marca ainda sem produto validado</li>
             </ul>
             <p className="mt-5 text-sm text-zinc-600">
-              Está começando? O <a href="https://crm.duacriativa.com.br/plano-90-dias" className="font-bold underline underline-offset-4">Plano 90 Dias por R$ 297</a> organiza sua marca antes do tráfego.
+              Está começando? O <a href="/plano-90-dias" className="font-bold underline underline-offset-4">Plano 90 Dias por R$ 297</a> organiza sua marca antes do tráfego.
             </p>
           </article>
         </div>

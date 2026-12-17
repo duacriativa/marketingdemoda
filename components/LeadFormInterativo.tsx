@@ -55,7 +55,7 @@ function calcularRota(faturamento: string, cidade: string, urgencia: string) {
       titulo: "Seu próximo passo é o Plano 90 Dias",
       texto: "Para o momento da sua marca, o caminho mais inteligente é começar com direção pronta para executar, sem assumir um contrato mensal agora. O Plano 90 Dias custa R$ 297 no Pix e chega em PDF no seu WhatsApp em até 24h.",
       cta: "Quero meu Plano 90 Dias por R$ 297",
-      href: "https://crm.duacriativa.com.br/plano-90-dias",
+      href: "/plano-90-dias",
     };
   }
   if (faturamento === "R$ 10 mil a R$ 20 mil" && cidade === "Fortaleza") {

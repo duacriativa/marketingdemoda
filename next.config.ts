@@ -4,10 +4,29 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.duacriativa.com" }],
+        destination: "https://duacriativa.com/:path*",
+        permanent: true,
+      },
+      {
         source: "/bio",
         destination:
           "/dualab?utm_source=instagram&utm_medium=bio&utm_campaign=dualab&utm_content=link_bio",
         permanent: false,
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/api/v1/public/plano",
+        destination: "https://crm.duacriativa.com.br/api/v1/public/plano",
+      },
+      {
+        source: "/api/v1/public/plano/:path*",
+        destination:
+          "https://crm.duacriativa.com.br/api/v1/public/plano/:path*",
       },
     ];
   },

@@ -307,7 +307,7 @@ export default function SocialPage() {
             <div className="rounded-3xl bg-black p-6 text-center text-white">
               <p className="text-4xl font-extrabold">R$ 297</p>
               <p className="mt-1 text-sm text-zinc-400">pagamento único no Pix</p>
-              <a href="https://crm.duacriativa.com.br/plano-90-dias" className="mt-5 block rounded-full bg-[#C8F169] px-6 py-3.5 font-bold text-black">Quero meu plano →</a>
+              <a href="/plano-90-dias" className="mt-5 block rounded-full bg-[#C8F169] px-6 py-3.5 font-bold text-black">Quero meu plano →</a>
             </div>
           </article>
         </div>
