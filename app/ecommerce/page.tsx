@@ -8,7 +8,7 @@ const sora = Sora({ subsets: ["latin"], weight: ["400", "600", "700", "800"], di
 export const metadata: Metadata = {
   title: "E-commerce para marcas de moda · Dua Criativa",
   description: "Sua loja online vendendo todo dia, sem depender só do direct. Criamos e administramos sua loja Nuvemshop. Mais de R$ 30 milhões em vendas de clientes em 2025.",
-  icons: { icon: "/dua/icone-dua.png", shortcut: "/dua/icone-dua.png", apple: "/dua/icone-dua.png" },
+  icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
   openGraph: {
     title: "E-commerce para marcas de moda · Dua Criativa",
     description: "Sua loja online vendendo todo dia, sem depender só do direct.",
